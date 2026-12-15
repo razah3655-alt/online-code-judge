@@ -38,7 +38,8 @@ would reduce this further. They are not used because they need setup on the host
 ## Known limits
 
 - The complete journey in the browser test covers the main path. Other pages are covered through their API only.
-- The mock is not a real AI. Results of the prompt versions with it say nothing about a real model.
+- The AI judge was tested with one real model, `gemini-3.5-flash-lite`, on eight samples. Its confidence is nearly always
+  1 and says nothing. The mock is not a real AI, and its answers say nothing about a real model.
 - The repository got its remote only after phase 8, so the pull requests were opened after the work, not during it.
 - Left for the final submission, as section 5 of the assignment allows: CI, ZAP scan, simulation test, coverage report,
   integrity monitoring, hints, leaderboard, analytics and the Responsible AI report.
