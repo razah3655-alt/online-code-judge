@@ -7,11 +7,11 @@ Evidence names a test in `backend/tests` (all results are in `test-output.txt`) 
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 3.1 | `docker compose up` starts web, database, worker, runner and mail catcher | FRESHCLONE | `docker-compose.yml`, fresh clone check below |
+| 3.1 | `docker compose up` starts web, database, worker, runner and mail catcher | pass | `docker-compose.yml`, fresh clone check below |
 | 3.2 | `.env.example` lists every setting, no secrets in the repository | pass | `.env.example` has only public demo values, `test_seed_refuses_public_passwords_in_production` |
-| 3.3 | Migrations and seed run from the container | FRESHCLONE | fresh clone check below |
+| 3.3 | Migrations and seed run from the container | pass | fresh clone check below |
 | 3.4 | Seed: admin, 2 judges, 10 students, 10 problems (2 public, 8 hidden, starter code, reference), test, samples | pass | `test_seed_creates_everything_and_twice_changes_nothing` |
-| 3.5 | Seeding twice creates no duplicates | FRESHCLONE | same test, and the fresh clone check below |
+| 3.5 | Seeding twice creates no duplicates | pass | same test, and the fresh clone check below |
 | 3.6 | Hashed passwords, separate admin login | pass | `test_passwords_are_hashed_with_argon2`, `test_admin_and_normal_login_are_separate` |
 | 3.7 | Email verification and password reset | pass | `test_register_verify_login`, `test_password_reset_ends_old_sessions` |
 | 3.8 | Three roles, enforced on the server | pass | `test_permissions.py` tries every route with every wrong role |
@@ -31,11 +31,11 @@ Evidence names a test in `backend/tests` (all results are in `test-output.txt`) 
 | 3.22 | All 8 verdicts | pass | `test_every_verdict_in_every_language`, `test_internal_error_is_retried_and_never_blames_the_student` |
 | 3.23 | Hidden data never reaches a student | pass | `test_hidden_leak.py`, journey |
 | 3.24 | Partial and all-or-nothing scoring, weights for test cases and AI | pass | `test_scoring.py` |
-| 3.25 | AI judge: structured JSON, flags, no hidden data, works without AI | pass | `test_ai.py`, always with a mock. Not yet tried with a real model |
-| 3.26 | AI test case assistant, outputs from the reference solution, approval | pass | journey, `test_assistant_uses_the_reference_solution_and_needs_approval`. Same remark about a real model |
+| 3.25 | AI judge: structured JSON, flags, no hidden data, works without AI | partial | Works with the mock: `test_ai.py`, journey. Never run with a real model |
+| 3.26 | AI test case assistant, outputs from the reference solution, approval | partial | Works with the mock: journey, `test_assistant_uses_the_reference_solution_and_needs_approval`. Never run with a real model |
 | 3.27 | Emails: invitation or welcome, verification, reset, results released, in the mail catcher | pass | journey reads invitation and release emails from Mailpit, `test_accounts.py` checks the others |
 | 3.28 | `/health` with database, queue and runner | pass | `test_running_stack_is_healthy` |
-| 3.29 | README is enough to set up, run, seed and test | FRESHCLONE | fresh clone check below |
+| 3.29 | README is enough to set up, run, seed and test | pass | fresh clone check below |
 
 ## Section 4: tests
 
@@ -63,4 +63,17 @@ Evidence names a test in `backend/tests` (all results are in `test-output.txt`) 
 
 ## Fresh clone check
 
-RESULT
+Done on 2026-12-15 with commit `fc10d0b`, cloned into a new folder with its own compose project name, next to the running
+development copy.
+
+| Step from the README | Result |
+|---|---|
+| `docker compose up -d --build --wait` | All services healthy, `/health` reports `ok` for every part |
+| `docker compose run --rm migrate` | Finished without errors |
+| Seed with `--demo` | 1 admin, 2 judges, 10 students, 10 problems, 100 test cases, 1 test, 8 submissions |
+| Same seed again | The same numbers, no duplicates |
+| Log in with demo accounts | Worked for the admin, both judges, `student1` and `student10` |
+| `docker compose run --rm tests` | 279 passed, 0 failed, 0 skipped, in 9 minutes 20 seconds |
+
+Two limits of this check: a `.env` changed the ports, because the development copy used the normal ones, and Docker reused
+downloads that were already on this computer.

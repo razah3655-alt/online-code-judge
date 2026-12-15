@@ -72,8 +72,10 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 ### 9. Do the leak tests notice a leak?
 - **Date:** 2026-12-15. **Prompt used:** P1, security rules, and P2, point 4
 - **Task:** Put leaks into a copy of the code on purpose and run the leak tests on it
-- **Summary of the output:** A check of the tests themselves, done once per session
-- **What was wrong or missing:** A test that always passes proves nothing, so this was checked
+- **Summary of the output:** With a hidden output added to the student view, 2 of 4 leak tests failed, as they should. On the
+  real code all 4 passed
+- **What was wrong or missing:** A test that always passes proves nothing, so this was checked. A first attempt in the
+  session before was cut off, and its result was not saved
 - **What you changed:** No change to the product
 
 ### 10. Student pages and results view (real example of wrong AI code)
@@ -126,8 +128,9 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 - **Date:** 2026-12-15. **Prompt used:** P3, step 4
 - **Task:** README, requirements, decisions, this log, and a check from a fresh clone
 - **Summary of the output:** These documents
-- **What was wrong or missing:** FRESHLOG
-- **What you changed:** FRESHFIX
+- **What was wrong or missing:** The first version of entry 9 claimed more than the transcripts showed, and the AI features were
+  marked as passed although they never ran with a real model. The fresh clone itself showed no problem (279 passed)
+- **What you changed:** Corrected entry 9 and marked the two AI requirements as partial
 
 ## Prompts
 
