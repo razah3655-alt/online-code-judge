@@ -12,6 +12,7 @@ from app.logs import setup_logging
 from app.models import Job, now
 from app.redis_client import client
 from app.services import health, queue, runner_client
+from app.services.attempts import finish_due_attempts
 from app.services.handlers import HANDLERS
 
 log = logging.getLogger("worker")
@@ -63,6 +64,7 @@ def housekeeping() -> None:
                 if active:
                     db.execute(update(Job).where(Job.id.in_(list(active))).values(heartbeat_at=now()))
                     db.commit()
+                finish_due_attempts(db)
                 queue.recover(db)
         except Exception:
             log.exception("housekeeping error")
