@@ -1,27 +1,27 @@
+ Container assignment2_48285_zaeem-db-1 Running 
+ Container assignment2_48285_zaeem-mailpit-1 Running 
+ Container assignment2_48285_zaeem-runner-1 Running 
  Container assignment2_48285_zaeem-worker-1 Running 
  Container assignment2_48285_zaeem-redis-1 Running 
  Container assignment2_48285_zaeem-web-1 Running 
- Container assignment2_48285_zaeem-runner-1 Running 
- Container assignment2_48285_zaeem-db-1 Running 
- Container assignment2_48285_zaeem-mailpit-1 Running 
- Container assignment2_48285_zaeem-sandbox-cpp-1 Starting 
  Container assignment2_48285_zaeem-sandbox-java-1 Starting 
  Container assignment2_48285_zaeem-sandbox-python-1 Starting 
+ Container assignment2_48285_zaeem-sandbox-cpp-1 Starting 
  Container assignment2_48285_zaeem-db-1 Waiting 
- Container assignment2_48285_zaeem-sandbox-cpp-1 Started 
  Container assignment2_48285_zaeem-sandbox-java-1 Started 
  Container assignment2_48285_zaeem-sandbox-python-1 Started 
- Container assignment2_48285_zaeem-sandbox-java-1 Waiting 
+ Container assignment2_48285_zaeem-sandbox-cpp-1 Started 
  Container assignment2_48285_zaeem-sandbox-python-1 Waiting 
  Container assignment2_48285_zaeem-sandbox-cpp-1 Waiting 
+ Container assignment2_48285_zaeem-sandbox-java-1 Waiting 
  Container assignment2_48285_zaeem-db-1 Healthy 
  Container assignment2_48285_zaeem-migrate-1 Starting 
  Container assignment2_48285_zaeem-migrate-1 Started 
- Container assignment2_48285_zaeem-redis-1 Waiting 
  Container assignment2_48285_zaeem-migrate-1 Waiting 
+ Container assignment2_48285_zaeem-redis-1 Waiting 
  Container assignment2_48285_zaeem-sandbox-java-1 Exited 
- Container assignment2_48285_zaeem-sandbox-cpp-1 Exited 
  Container assignment2_48285_zaeem-sandbox-python-1 Exited 
+ Container assignment2_48285_zaeem-sandbox-cpp-1 Exited 
  Container assignment2_48285_zaeem-migrate-1 Waiting 
  Container assignment2_48285_zaeem-redis-1 Waiting 
  Container assignment2_48285_zaeem-runner-1 Waiting 
@@ -43,7 +43,7 @@
 #3 DONE 0.0s
 
 #4 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
-#4 DONE 3.4s
+#4 DONE 1.1s
 
 #5 [internal] load .dockerignore
 #5 transferring context: 129B done
@@ -58,46 +58,46 @@
 #7 DONE 0.0s
 
 #8 [internal] load build context
-#8 transferring context: 5.17kB 0.0s done
+#8 transferring context: 5.22kB done
 #8 DONE 0.0s
 
-#9 [packages 3/5] WORKDIR /srv/backend
+#9 [packages 4/5] COPY backend/requirements.txt ./
 #9 CACHED
 
-#10 [test-packages 1/3] COPY backend/requirements-dev.txt ./
+#10 [test-packages 2/3] RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements-dev.txt
 #10 CACHED
 
-#11 [tests 1/3] COPY backend/ ./
+#11 [frontend 4/6] RUN npm ci --no-audit --no-fund
 #11 CACHED
 
-#12 [packages 4/5] COPY backend/requirements.txt ./
+#12 [tests 1/3] COPY backend/ ./
 #12 CACHED
 
-#13 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#13 [frontend 3/6] COPY frontend/package.json frontend/package-lock.json ./
 #13 CACHED
 
-#14 [frontend 5/6] COPY frontend/ ./
+#14 [packages 3/5] WORKDIR /srv/backend
 #14 CACHED
 
-#15 [packages 2/5] RUN useradd --uid 1000 --create-home judge
+#15 [frontend 5/6] COPY frontend/ ./
 #15 CACHED
 
 #16 [frontend 2/6] WORKDIR /build
 #16 CACHED
 
-#17 [frontend 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#17 [packages 5/5] RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt
 #17 CACHED
 
-#18 [packages 5/5] RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt
+#18 [test-packages 3/3] RUN playwright install --with-deps --only-shell chromium
 #18 CACHED
 
-#19 [frontend 6/6] RUN npm run build
+#19 [test-packages 1/3] COPY backend/requirements-dev.txt ./
 #19 CACHED
 
-#20 [test-packages 3/3] RUN playwright install --with-deps --only-shell chromium
+#20 [packages 2/5] RUN useradd --uid 1000 --create-home judge
 #20 CACHED
 
-#21 [test-packages 2/3] RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements-dev.txt
+#21 [frontend 6/6] RUN npm run build
 #21 CACHED
 
 #22 [tests 2/3] COPY prompts/ /srv/prompts/
@@ -108,11 +108,11 @@
 
 #24 exporting to image
 #24 exporting layers done
-#24 exporting manifest sha256:130458b999d8a9ca636c809465c9ff3f35a5605461ed3b32a25ab6227b118e8b done
-#24 exporting config sha256:5029c38cb3408f17c6c585270567bc5e975a718e8b3abfb7cf02cfd6a23e958c done
-#24 exporting attestation manifest sha256:527a98c1aaa7ed88f2757515e0e00c619714afe9af5ecba044a61e3434c1119a
-#24 exporting attestation manifest sha256:527a98c1aaa7ed88f2757515e0e00c619714afe9af5ecba044a61e3434c1119a 0.0s done
-#24 exporting manifest list sha256:4fceeff4c7e65b2130f3042faf95c843511a58d79bca1ccc5cebbf0a5b96d718 0.0s done
+#24 exporting manifest sha256:5f8747be766df9344a19c6c89b8ee15702936fa4ca1555f84a82d464549bd573 done
+#24 exporting config sha256:fd030a7982a5cf82f6c222be4dbf8cc2ec474520e81aa274fc7bd1aefbfacc92 done
+#24 exporting attestation manifest sha256:0e9077f2bc7a92401dab3626cf590aa3ab95923665f8d3e1267c8de25873198c 0.0s done
+#24 exporting manifest list sha256:37378eaffb22df6f98c45630b77246cb785e601a2b6486d1420317b0e98a52c4
+#24 exporting manifest list sha256:37378eaffb22df6f98c45630b77246cb785e601a2b6486d1420317b0e98a52c4 0.0s done
 #24 naming to docker.io/library/assignment2_48285_zaeem-tests:latest done
 #24 unpacking to docker.io/library/assignment2_48285_zaeem-tests:latest 0.0s done
 #24 DONE 0.1s
@@ -123,11 +123,11 @@
  Container assignment2_48285_zaeem-worker-1 Waiting 
  Container assignment2_48285_zaeem-mailpit-1 Waiting 
  Container assignment2_48285_zaeem-web-1 Waiting 
- Container assignment2_48285_zaeem-web-1 Healthy 
  Container assignment2_48285_zaeem-mailpit-1 Healthy 
  Container assignment2_48285_zaeem-worker-1 Healthy 
- Container assignment2_48285_zaeem-tests-run-3f69d59f3c60 Creating 
- Container assignment2_48285_zaeem-tests-run-3f69d59f3c60 Created 
+ Container assignment2_48285_zaeem-web-1 Healthy 
+ Container assignment2_48285_zaeem-tests-run-b9a846b80794 Creating 
+ Container assignment2_48285_zaeem-tests-run-b9a846b80794 Created 
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python
 rootdir: /srv/backend
@@ -421,4 +421,4 @@ tests/test_verdicts.py::test_overall_is_the_first_failure PASSED         [100%]
     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 279 passed, 1 warning in 518.23s (0:08:38) ==================
+================== 279 passed, 1 warning in 429.39s (0:07:09) ==================

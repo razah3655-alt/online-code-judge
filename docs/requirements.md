@@ -31,8 +31,8 @@ Evidence names a test in `backend/tests` (all results are in `test-output.txt`) 
 | 3.22 | All 8 verdicts | pass | `test_every_verdict_in_every_language`, `test_internal_error_is_retried_and_never_blames_the_student` |
 | 3.23 | Hidden data never reaches a student | pass | `test_hidden_leak.py`, journey |
 | 3.24 | Partial and all-or-nothing scoring, weights for test cases and AI | pass | `test_scoring.py` |
-| 3.25 | AI judge: structured JSON, flags, no hidden data, works without AI | partial | Works with the mock: `test_ai.py`, journey. Never run with a real model |
-| 3.26 | AI test case assistant, outputs from the reference solution, approval | partial | Works with the mock: journey, `test_assistant_uses_the_reference_solution_and_needs_approval`. Never run with a real model |
+| 3.25 | AI judge: structured JSON, flags, no hidden data, works without AI | pass | `test_ai.py`, journey. Run with the real model `gemini-3.5-flash-lite`: `docs/prompt-results`, screenshot 13 |
+| 3.26 | AI test case assistant, outputs from the reference solution, approval | pass | journey, `test_assistant_uses_the_reference_solution_and_needs_approval`. Run with the real model `gemini-3.5-flash-lite`: screenshot 08 |
 | 3.27 | Emails: invitation or welcome, verification, reset, results released, in the mail catcher | pass | journey reads invitation and release emails from Mailpit, `test_accounts.py` checks the others |
 | 3.28 | `/health` with database, queue and runner | pass | `test_running_stack_is_healthy` |
 | 3.29 | README is enough to set up, run, seed and test | pass | fresh clone check below |
@@ -57,7 +57,7 @@ Evidence names a test in `backend/tests` (all results are in `test-output.txt`) 
 |---|---|---|---|
 | 6.1 | Public GitHub repository | pass | https://github.com/razah3655-alt/online-code-judge |
 | 6.2 | Source, compose file, Dockerfiles, seed, tests, versioned prompts, README | pass | in this repository |
-| 6.3 | Branches and pull requests, commits from both members | partial | One branch per phase, pull requests 1 to 9 are merged. The second member made the merge commits, all other commits are from one member |
+| 6.3 | Branches and pull requests, commits from both members | partial | One branch per phase, pull requests 1 to 10 are merged. The second member made the merge commits, all other commits are from one member |
 | 6.4 | README content | pass | `README.md` |
 | 6.5 | Works from a fresh clone on another computer with only Docker | partial | Works from a fresh clone on the same computer, see below. Another computer is not tested |
 

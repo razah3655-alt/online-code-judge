@@ -3,10 +3,11 @@
 Fields follow section 7.3 of the assignment. Entries 1 to 12 were written on 2026-12-15, after the work, from the saved
 session transcripts and the Git history. Nothing is invented: where a field has little to say, it says so.
 
-- **Tool and model** of every entry: Claude Code with Claude Opus 5.5 (`claude-opus-5-5`).
+- **Tool and model** of every entry: Claude Code with Claude Opus 5.5 (`claude-opus-5-5`). In entries 19 to 21 Claude Code
+  also sent tasks to a second model, which is named there.
 - **Member** of every entry: Zaeem (48285), who ran all of these sessions.
-- **What you changed** describes what Claude changed after finding the problem. Both members should add what they checked
-  or corrected themselves. The report asks for that, and only you know it.
+- **What you changed** describes what Claude changed after finding the problem. What the members decided and checked
+  themselves is in section 7.6 of the report.
 - Three long prompts started most of the work. They are at the end as P1, P2 and P3.
 
 ### 1. Foundation
@@ -160,6 +161,48 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 - **What was wrong or missing:** The seed picture was mostly empty, and the normal prompt would have shown the Windows
   user name
 - **What you changed:** Made the window smaller and took the picture again. The prompt was shortened in all three
+
+### 19. First runs with a real model
+- **Date:** 2026-12-16. **Prompt used:** "Use qwen3:4b through .env, and never commit .env", later "Use Gemini instead of
+  qwen3:4b, because the local model is too slow"
+- **Task:** Run the AI judge prompt with a real model instead of the mock
+- **Summary of the output:** Prompt versions 1 to 3 ran on four samples with `gemini-3.5-flash-lite`
+- **What was wrong or missing:** The local model `qwen3:4b` was too slow. Two runs were stopped, after five replies and
+  after one. Only the second run is saved. `gemini-3.8-flash` and `gemini-3.7-flash` did not answer in time. All four
+  replies to prompt version 1 were refused, because the model invented its own words for the assessment
+- **What you changed:** Chose the faster model. The comparison tool now saves complete replies, and waits and asks again if
+  the service is busy
+
+### 20. Prompt version 4
+- **Date:** 2026-12-16. **Prompt used:** "Find its real mistakes, write one improved version without editing the old one, and
+  run the same samples. [...] Report honestly, even if it isn't better"
+- **Task:** Test prompt version 3 on harder samples and improve it
+- **Summary of the output:** Four new samples about prime numbers, prompt version 4, and two runs of both versions
+- **What was wrong or missing:** With version 3 an almost correct solution got 75 points but was called likely incorrect. One
+  of 16 replies had a bracket in the wrong place and was refused. Hard-coded code got 0 or 10 points
+- **What you changed:** Version 4 ties the assessment to the score. In two runs both matched, and no reply was refused. The
+  confidence did not improve: it is now always 1. Version 4 is the active version
+
+### 21. Tool comparison and new AI screenshots
+- **Date:** 2026-12-16. **Prompt used:** "Write your own answer to the report's task first, then give [the second model] the
+  same task. Save both full outputs, fill in the table and draft a conclusion from the evidence"
+- **Task:** Compare Claude Opus 5.5 with `gemini-3.5-flash-lite` on the sandbox runner, and take the two AI screenshots again
+- **Summary of the output:** Two complete answers in `docs/tool-comparison`, a table, a conclusion drafted by Claude, and
+  screenshots 08 and 13 with Gemini
+- **What was wrong or missing:** The code from Gemini uses an option that does not exist (`memsw_limit` instead of
+  `memswap_limit`). The test case assistant called the rising numbers -5 to -1 "descending"
+- **What you changed:** Nothing in the two answers. Both were read and their options were checked against the Docker SDK.
+  Neither was run with Docker
+
+### 22. Final test run and check for the API key
+- **Date:** 2026-12-16. **Prompt used:** "Run the full test suite once and save the output", and "Never print or commit the
+  key"
+- **Task:** Last test run on the final code, finish the report, and make sure that the key stays out of the repository
+- **Summary of the output:** 279 passed, 0 failed, 0 skipped, and a check of all files and commits for the key
+- **What was wrong or missing:** The first check read an empty line in `.env` instead of the key, so it proved nothing. It
+  also did not stop the commit when it reported a problem
+- **What you changed:** The check now reads the real key and stops the work if it finds it. It found the key in no file and
+  in no commit
 
 ## Prompts
 
