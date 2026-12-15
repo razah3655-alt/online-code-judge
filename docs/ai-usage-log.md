@@ -84,7 +84,7 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 - **Summary of the output:** React pages with the Monaco editor
 - **What was wrong or missing:** The results view tested `r.stdout === undefined`, but the API can send `null`. The solve page
   was too long. The connection also broke while files were being written
-- **How it was detected:** The user read the code and named the mistake in P2
+- **How it was detected:** The user named the mistake in P2
 - **What you changed:** Compared with `== null`, split the page into two files
 
 ### 11. Judge pages (real example of wrong AI code)
@@ -131,6 +131,35 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 - **What was wrong or missing:** The first version of entry 9 claimed more than the transcripts showed, and the AI features were
   marked as passed although they never ran with a real model. The fresh clone itself showed no problem (279 passed)
 - **What you changed:** Corrected entry 9 and marked the two AI requirements as partial
+
+### 16. Publishing on GitHub
+- **Date:** 2026-12-15. **Prompt used:** "Put the author name and email above on all existing commits in all branches,
+  keeping dates and messages", with steps for a backup, the push and the first pull request
+- **Task:** Scan for personal data, correct the author of the commits, push, open pull request 1
+- **Summary of the output:** A verified backup, rewritten authors, ten branches on GitHub and the first pull request
+- **What was wrong or missing:** A test looked for the Windows user name of one computer, so it proved nothing on any other
+  computer. The prompt also named two different authors
+- **What you changed:** The test now accepts only the accounts built into the image. The user decided the author. A
+  comparison before and after showed that only the author had changed
+
+### 17. Screenshots and draft of the report
+- **Date:** 2026-12-15. **Prompt used:** "Use Playwright to take every section 7.7 screenshot that is a web page [...] Use
+  only the real running app", and "Create docs/AI_Usage_Report.docx with every part of section 7 in order"
+- **Task:** Take the web screenshots and write the draft of the report
+- **Summary of the output:** 14 screenshots of the running app, and a draft with marked gaps
+- **What was wrong or missing:** The first try to type code into the editor failed. The editor indents new lines by itself,
+  so the last line ended up inside the loop. The AI screenshots show the mock, not a real model
+- **What you changed:** Used code without nested lines and took the pictures again. The captions say that it is the mock
+
+### 18. Terminal screenshots and pull requests 2 to 9
+- **Date:** 2026-12-15. **Prompt used:** "open a real, visible PowerShell window in the project folder, run the real
+  command, wait for it to finish, and capture only that window", and "Open the remaining pull requests in order"
+- **Task:** Three terminal screenshots, and one pull request after the other for the partner to merge
+- **Summary of the output:** Screenshots of the start, the seed and a full test run (279 passed, 0 failed), and pull
+  requests 2 to 9. After the last merge, main had the same files as phase-8-readme
+- **What was wrong or missing:** The seed picture was mostly empty, and the normal prompt would have shown the Windows
+  user name
+- **What you changed:** Made the window smaller and took the picture again. The prompt was shortened in all three
 
 ## Prompts
 

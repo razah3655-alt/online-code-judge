@@ -11,9 +11,10 @@
 | 6b Judge and student pages | phase-6-pages | done, covered by the browser test |
 | 7 Browser test and full suite | phase-7-tests | done: 279 passed, 0 failed, 0 skipped, see test-output.txt |
 | 8 README, requirements, decisions, final check | phase-8-readme | done: fresh clone starts, migrates, seeds twice and passes 279 tests, 0 failed, 0 skipped |
+| Report and screenshots | docs-report | draft, the open points are marked yellow in `AI_Usage_Report.docx` |
 
-All branches are on GitHub: https://github.com/razah3655-alt/online-code-judge. Each phase branches from the previous one. Merge them in the
-order of the table, with merge commits. Pull request 1 (phase 1) is open and waits for a review.
+All branches are on GitHub: https://github.com/razah3655-alt/online-code-judge. Pull requests 1
+to 9 were merged into main in the order of the table, with merge commits. After that, main had the same files as phase-8-readme.
 
-Still open: the other pull requests, commits by the second member, a run with a real AI model, a check on another
-computer, and the report with screenshots. Everything that is not "pass" is in `requirements.md`.
+Still open: a run with a real AI model, commits by the second member apart from the merges, a check on another computer,
+and the open points of the report. Everything that is not "pass" is in `requirements.md`.
