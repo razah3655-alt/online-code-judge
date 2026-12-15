@@ -1,0 +1,226 @@
+# AI usage log
+
+Fields follow section 7.3 of the assignment. Entries 1 to 12 were written on 2026-12-15, after the work, from the saved
+session transcripts and the Git history. Nothing is invented: where a field has little to say, it says so.
+
+- **Tool and model** of every entry: Claude Code with Claude Opus 5.5 (`claude-opus-5-5`).
+- **Member** of every entry: Zaeem (48285), who ran all of these sessions.
+- **What you changed** describes what Claude changed after finding the problem. Both members should add what they checked
+  or corrected themselves. The report asks for that, and only you know it.
+- Three long prompts started most of the work. They are at the end as P1, P2 and P3.
+
+### 1. Foundation
+- **Date:** 2026-12-15. **Prompt used:** P1, step 1
+- **Task:** Compose stack, database models, migration, job queue, `/health`
+- **Summary of the output:** Eight services, the data model, a queue with PostgreSQL as truth and Redis as signal
+- **What was wrong or missing:** The `alembic` command failed because the app folder was not on its import path
+- **What you changed:** Set the path in `alembic.ini`. Then checked that `/health` also reports real failures
+
+### 2. Accounts and access control
+- **Date:** 2026-12-15. **Prompt used:** P1, step 2
+- **Task:** Login, admin login, email verification, password reset, roles, admin features
+- **Summary of the output:** API with access denied by default, background emails, admin pages, tests
+- **What was wrong or missing:** Commands that wrote many files at once were longer than Windows allows, and nothing ran
+- **What you changed:** Wrote the files one by one. The tests for this phase and the pure logic passed (67)
+
+### 3. Docker builds on a slow network
+- **Date:** 2026-12-15. **Prompt used:** P1, working rules
+- **Task:** Make image builds reliable
+- **Summary of the output:** A Dockerfile with several stages
+- **What was wrong or missing:** A build failed. The base image was not tied to a Debian release, and the order of the
+  stages downloaded the browser again after every code change
+- **What you changed:** Pinned Debian, moved the packages before the code, added a pip cache, longer timeouts and retries
+
+### 4. Sandbox runner (real example of wrong AI code)
+- **Date:** 2026-12-15. **Prompt used:** P1, sandbox rules and step 3
+- **Task:** Run untrusted code in one container per compile and test case
+- **Summary of the output:** Runner service, launcher in C, three language images
+- **What was wrong or missing:** Stopping a program could block. A program that floods its output took 60 seconds to stop and
+  a fork bomb 30 seconds. Docker finishes writing pending output before it completes a kill, and the runner held the
+  connection open without reading it
+- **How it was detected:** The malicious code tests took 557 seconds. The runner log showed the step that was waiting
+- **What you changed:** The runner closes the connection before it kills. The same tests took 96 seconds
+
+### 5. Verdicts, comparison and scoring
+- **Date:** 2026-12-15. **Prompt used:** P1, step 3
+- **Task:** Turn measurements into verdicts and marks
+- **Summary of the output:** Plain functions with unit tests, and every verdict tested in three languages
+- **What was wrong or missing:** Nothing was found in this part
+- **What you changed:** Nothing
+
+### 6. Judge features
+- **Date:** 2026-12-15. **Prompt used:** P1, step 4
+- **Task:** Problems, reference check, tests, rejudge, override, release
+- **Summary of the output:** API and tests
+- **What was wrong or missing:** The pages were missing. Only the API was written
+- **What you changed:** The pages followed in entries 10 and 11
+
+### 7. Student features
+- **Date:** 2026-12-15. **Prompt used:** P1, step 5
+- **Task:** Join, timer, autosave, Run, Submit, history, and one function that decides what a student may see
+- **Summary of the output:** API, and tests for student features and permissions (74 passed)
+- **What was wrong or missing:** The pages were missing
+- **What you changed:** The pages followed in entry 10
+
+### 8. AI judge and test case assistant
+- **Date:** 2026-12-15. **Prompt used:** P1, step 6
+- **Task:** Prompts, adapter for any OpenAI-compatible service, mock, strict validation, flags
+- **Summary of the output:** Three versions of the judge prompt, one of the assistant prompt, and tests
+- **What was wrong or missing:** It was tested with the mock only, never with a real model
+- **What you changed:** Nothing yet. A run with a real model is still needed for section 7.5 of the report
+
+### 9. Do the leak tests notice a leak?
+- **Date:** 2026-12-15. **Prompt used:** P1, security rules, and P2, point 4
+- **Task:** Put leaks into a copy of the code on purpose and run the leak tests on it
+- **Summary of the output:** With a hidden output added to the student view, 2 of 4 leak tests failed, as they should. On the
+  real code all 4 passed
+- **What was wrong or missing:** A test that always passes proves nothing, so this was checked. A first attempt in the
+  session before was cut off, and its result was not saved
+- **What you changed:** No change to the product
+
+### 10. Student pages and results view (real example of wrong AI code)
+- **Date:** 2026-12-15. **Prompt used:** P2
+- **Task:** Solve view, timer, autosave, history and results
+- **Summary of the output:** React pages with the Monaco editor
+- **What was wrong or missing:** The results view tested `r.stdout === undefined`, but the API can send `null`. The solve page
+  was too long. The connection also broke while files were being written
+- **How it was detected:** The user read the code and named the mistake in P2
+- **What you changed:** Compared with `== null`, split the page into two files
+
+### 11. Judge pages (real example of wrong AI code)
+- **Date:** 2026-12-15. **Prompt used:** P2
+- **Task:** Problem form, test cases, checks, tests and submissions
+- **Summary of the output:** One page at a time, with a type check after each
+- **What was wrong or missing:** When the editor loaded text from the server, this counted as a change by the user
+- **How it was detected:** Claude noticed it while using the editor in the problem form
+- **What you changed:** The editor reports only changes made by the user
+
+### 12. Browser test of the complete journey (real example of wrong AI code)
+- **Date:** 2026-12-15. **Prompt used:** P3, step 2
+- **Task:** First run of `test_journey.py`, which an interrupted session had left untested
+- **Summary of the output:** A test with three browser windows for admin, judge and student
+- **What was wrong or missing:** Three mistakes in the test, none in the product. "Name" matched two fields, the text with
+  the number of test cases also contains the status "draft", and the test opened submission #2 as the correct one. A Run
+  also uses a number, so the correct one was #3
+- **How it was detected:** By running it and reading each failure
+- **What you changed:** Exact labels, the complete text, and the submission is found by its verdict
+
+### 13. Fork bomb reported as a platform fault (real example of wrong AI code)
+- **Date:** 2026-12-15. **Prompt used:** P3, step 3
+- **Task:** Find out why 2 of 276 tests failed in the first full run
+- **Summary of the output:** The same bomb was run 20 times. 7 of 20 runs ended in a platform error instead of a verdict
+- **What was wrong or missing:** Three mistakes in the runner. Processes that were left behind could print after the
+  report of the launcher, so the runner did not find it. The error then cut the connection, and the next request failed
+  too. And the runner waited for a container that was slow to die, gave up, and left it behind
+- **How it was detected:** Repeated runs, the runner log, and watching a container that was stuck at its memory limit
+- **What you changed:** The launcher kills what is left before it reports, a known verdict no longer waits, removal is
+  tried again later, and a fault is a normal answer. No limit was changed. Then 150 runs without a platform error
+
+### 14. Test that expected one verdict for a bomb with several limits
+- **Date:** 2026-12-15. **Prompt used:** P3, step 3
+- **Task:** The C++ bomb sometimes got Memory Limit Exceeded, which the test did not allow
+- **Summary of the output:** The kernel confirmed that the memory was really full, so the verdict was right
+- **What was wrong or missing:** The test gave the bomb only 64 MB, so two limits were reached at the same time
+- **What you changed:** The strict test now uses 256 MB, so that only the process limit matters. New tests cover the case with
+  64 MB and the processes left behind
+
+### 15. Documents and fresh clone check
+- **Date:** 2026-12-15. **Prompt used:** P3, step 4
+- **Task:** README, requirements, decisions, this log, and a check from a fresh clone
+- **Summary of the output:** These documents
+- **What was wrong or missing:** The first version of entry 9 claimed more than the transcripts showed, and the AI features were
+  marked as passed although they never ran with a real model. The fresh clone itself showed no problem (279 passed)
+- **What you changed:** Corrected entry 9 and marked the two AI requirements as partial
+
+## Prompts
+
+### P1: build the platform
+
+```text
+Build the complete Online Code Judge Platform in this repository, working autonomously from start to finish. Read docs/Assignment_2.pdf and docs/PBL.pdf in full first. They are the source of truth and override this prompt. If PBL.pdf is missing, stop and ask for it. Otherwise don't wait for approval between phases: make sensible decisions and record them in docs/decisions.md.
+
+FIRST
+- Save the rules in this prompt to AGENTS.md.
+- Turn every requirement in sections 3, 4 and 6 of the assignment into a checklist in docs/requirements.md. Skip section 5 items.
+- Keep current status in docs/progress.md. If the session is interrupted, read it and continue from there.
+
+STACK (unless the PBL requires another)
+FastAPI, SQLAlchemy, Alembic, PostgreSQL, Redis queue, React + TypeScript + Monaco, Mailpit, pytest, Playwright. Judge Python, C++ and Java. Use one LLM adapter for any OpenAI-compatible endpoint, plus a mock for tests.
+
+SERVICES
+web (API and frontend, no Docker socket), worker (queue, scoring, AI judge), runner (the only long-running service with the Docker socket, not exposed to the host), db, redis, mailpit, and a tests service under the compose profile "test".
+`docker compose up` must start everything from a fresh clone with only Docker installed. Load .env.example, then an optional .env. No real secrets in the repo. Force LF line endings with .gitattributes.
+
+SANDBOX RULES
+- New container for every compile and every test case, always removed afterwards.
+- No network, non-root user, read-only filesystem, all capabilities dropped, no-new-privileges, and limits on CPU, time, memory, processes and output. Enforce the output limit while streaming.
+- The runner is itself in a container, so don't bind-mount its own paths. Use a temporary named volume per submission, mounted read-only for runs.
+- Send input through stdin. Expected output never enters a sandbox.
+- Detect Memory Limit Exceeded from the OOM state or the language's out-of-memory error, not exit code 137 alone.
+
+SECURITY RULES
+- Hidden inputs and expected outputs never reach a student through any response, page, error, log, live event, email or sandbox file, and never reach the LLM.
+- On hidden cases students see only the case number, verdict and passed count, never stdout or stderr.
+- Enforce roles and ownership on the server for every route, denied by default. Test timing uses the server clock.
+- Treat student code as untrusted text in AI prompts. Validate AI replies against the PBL JSON schema. If the AI fails, the execution verdict is still saved.
+
+BUILD IN THIS ORDER, testing each phase before starting the next
+1. Compose, database, migrations, /health
+2. Login, admin login, email verification, password reset, roles, admin features
+3. Execution engine: queue, sandbox, all 8 verdicts, comparison modes, scoring
+4. Teacher features: problems, reference solution check before publishing, tests, rejudge, mark override, releasing results. Seed command that is safe to run twice.
+5. Student features: join by access code, solve view, timer, autosave, Run, Submit, live status, history
+6. AI judge and AI test case assistant, with versioned files in prompts/. The reference solution produces expected outputs, and a teacher approves each case.
+7. All tests in section 4, including hidden test leak, malicious code, permission and full end-to-end tests. Run them all with: docker compose run --rm tests
+8. README with everything section 6 requires
+
+WORKING RULES
+- Use a branch and small, clear commits for each phase. Never change the git author or commit as another person. If you can't open or merge a pull request, leave the branch ready, tell me, and branch the next phase from it.
+- Run everything you build. When something fails, find the root cause and fix it. Never weaken a test or sandbox limit, and never present a stub as finished.
+- If you are blocked after several real attempts, record it, continue with other work, and report it at the end.
+- Keep the code simple enough for two students to explain in a viva.
+- Log this work in docs/ai-usage-log.md using the fields in section 7.3. Record only what really happened, including real mistakes you made and how they were found. Never invent entries, test output or screenshots.
+
+FINISH ONLY WHEN
+- A fresh clone in a new folder, using a separate compose project name, starts, migrates, seeds and passes all tests by following only the README.
+- Running the seed twice creates no duplicates.
+- Real test output is saved in docs/test-output.txt.
+- Every item in docs/requirements.md is marked pass, partial or fail, with evidence.
+
+Then report what works, what doesn't, and exactly what we must do ourselves: partner commits, screenshots and the report. Start now.
+
+GROUP
+Member A: Zaeem, roll 48285
+Member B: syed Hassan raza, roll 65700
+```
+
+### P2: continue after the connection broke
+
+```text
+The connection dropped while you were writing the judge pages. Before writing anything:
+
+1. Run git status and git diff, and list which frontend files are complete, partial or missing. Compare them with docs/requirements.md and docs/progress.md if they exist.
+2. Repair any partial file, then write the remaining judge pages one file at a time. Keep each file under about 200 lines, and split bigger pages into components. Don't create several files in one shell command.
+3. After each page, run the TypeScript check and fix any errors. When all pages are done, run the full frontend build.
+4. Check the results component: it tests r.stdout === undefined, but the API may send null for hidden cases. Use r.stdout == null if so. Also confirm that the server itself never sends a student the input, expected output, stdout or stderr of a hidden case. Hiding it in React is not enough. Add or run a test that proves this.
+5. Commit the working state, update docs/progress.md, then continue with the remaining work.
+```
+
+### P3: continue in phase 7
+
+```text
+Read AGENTS.md, docs/progress.md and docs/requirements.md, then run git status, git log --oneline -15 and git branch. The last session was cut off during phase 7, so progress.md may be out of date. Trust the files and git over it.
+
+State when it stopped:
+- backend/tests/test_journey.py had just been written (about 238 lines) and may never have been run.
+- The backend suite and the tests image build both finished with exit code 0, but the suite may have run before test_journey.py existed.
+- No pull request could be opened.
+
+Do this in order:
+1. Update docs/progress.md with the real state and commit the current work on the phase 7 branch.
+2. Run only test_journey.py and fix the root cause of any failure. Don't weaken the test.
+3. Run everything with: docker compose run --rm tests. Show the real pass, fail and skip counts, explain every skip, and save the output to docs/test-output.txt.
+4. Commit, then go on to phase 8.
+
+To save usage: read only the files you need, show only the last 40 lines of long output, and update progress.md and commit after every step.
+```

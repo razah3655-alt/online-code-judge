@@ -98,7 +98,10 @@ print(json.dumps({
     assert verdict is None and seen["uid"] == 10001 and seen["found"] == []
     assert set(seen["work"]) <= {"main.py", "__pycache__"}  # no test case files
     assert not any(word in json.dumps(seen["env"]).upper() for word in ("POSTGRES", "TOKEN", "REDIS", "LLM", "SMTP"))
-    assert "razah" not in seen["passwd"] and len(seen["processes"]) == 2  # only the launcher and this program
+    # Only the accounts built into the image: system accounts below 100 and "nobody". People start at 500 or 1000.
+    accounts = [int(line.split(":")[2]) for line in seen["passwd"].splitlines()]
+    assert accounts and all(uid < 100 or uid == 65534 for uid in accounts)
+    assert len(seen["processes"]) == 2  # only the launcher and this program
 
 
 def test_root_only_file_cannot_be_read():
