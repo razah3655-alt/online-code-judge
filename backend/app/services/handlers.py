@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from sqlalchemy.orm import Session
 
-from app.services import judge, mailer
+from app.services import judge, mailer, reference
 
 
 @dataclass
@@ -16,5 +16,6 @@ class Handler:
 
 HANDLERS: dict[str, Handler] = {
     "judge_submission": Handler(judge.judge, judge.give_up, max_attempts=3),
+    "reference_check": Handler(reference.check, reference.give_up, max_attempts=3),
     "send_email": Handler(mailer.deliver, mailer.give_up, max_attempts=4),
 }
