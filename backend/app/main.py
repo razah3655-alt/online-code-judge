@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from app.access import enforce_access
 from app.config import get_settings
 from app.logs import setup_logging
-from app.routers import admin, auth
+from app.routers import admin, auth, staff_problems, staff_tests, student
 from app.services import health
 
 setup_logging()
@@ -67,8 +67,8 @@ def health_check() -> JSONResponse:
     return JSONResponse(report, status_code=200 if report["status"] == "ok" else 503)
 
 
-app.include_router(auth.router)
-app.include_router(admin.router)
+for module in (auth, admin, staff_problems, staff_tests, student):
+    app.include_router(module.router)
 
 frontend = Path(get_settings().frontend_dir)
 if (frontend / "assets").is_dir():
