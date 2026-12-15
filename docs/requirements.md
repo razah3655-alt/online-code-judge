@@ -63,7 +63,7 @@ Evidence names a test in `backend/tests` (all results are in `test-output.txt`) 
 
 ## Fresh clone check
 
-Done on 2026-12-15 with commit `fc10d0b`, cloned into a new folder with its own compose project name, next to the running
+Done on 2026-12-15 with commit `7d51f76`, cloned into a new folder with its own compose project name, next to the running
 development copy.
 
 | Step from the README | Result |

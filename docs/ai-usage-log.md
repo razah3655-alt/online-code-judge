@@ -4,7 +4,7 @@ Fields follow section 7.3 of the assignment. Entries 1 to 12 were written on 202
 session transcripts and the Git history. Nothing is invented: where a field has little to say, it says so.
 
 - **Tool and model** of every entry: Claude Code with Claude Opus 5.5 (`claude-opus-5-5`).
-- **Member**: the sessions ran under the Git user Zaeem. Correct this if the other member was working.
+- **Member** of every entry: Zaeem (48285), who ran all of these sessions.
 - **What you changed** describes what Claude changed after finding the problem. Both members should add what they checked
   or corrected themselves. The report asks for that, and only you know it.
 - Three long prompts started most of the work. They are at the end as P1, P2 and P3.
