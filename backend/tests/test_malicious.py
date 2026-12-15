@@ -26,18 +26,39 @@ def test_sleeping_does_not_avoid_the_time_limit():
     assert run("python", "import time; time.sleep(60)")[0] == "Time Limit Exceeded"
 
 
-@pytest.mark.parametrize("language, code", [
+FORK_BOMBS = [
     ("python", "import os\nwhile True:\n    os.fork()"),
     ("cpp", "#include <unistd.h>\nint main(){ while(true) fork(); }"),
-])
+]
+
+
+@pytest.mark.parametrize("language, code", FORK_BOMBS)
 def test_fork_bomb_is_contained_and_others_still_work(language, code):
-    outcome = {}
-    bomb = threading.Thread(target=lambda: outcome.update(bomb=run(language, code)[0]))
+    outcome = {}  # enough memory for all processes, so that only the process limit can stop the bomb
+    bomb = threading.Thread(target=lambda: outcome.update(bomb=run(language, code, memory=256)[0]))
     bomb.start()
     verdict, result = run("python", "print('still fine')")  # another student at the same moment
     bomb.join()
     assert (verdict, result["stdout"]) == (None, "still fine\n")
     assert outcome["bomb"] in {"Runtime Error", "Time Limit Exceeded"}
+
+
+@pytest.mark.parametrize("language, code", FORK_BOMBS)
+def test_fork_bomb_that_also_fills_the_memory_is_never_a_platform_fault(language, code):
+    """With little memory the bomb meets several limits at once, and its processes can be slow to die.
+    Which limit comes first is chance, but run() raises an error if the runner reports a fault of the platform."""
+    for _ in range(5):
+        verdict, result = run(language, code)
+        assert verdict in {"Runtime Error", "Time Limit Exceeded", "Memory Limit Exceeded"}
+        assert (verdict == "Memory Limit Exceeded") == result["out_of_memory"]
+
+
+def test_process_left_behind_cannot_hide_the_report():
+    code = "import os\nif os.fork() == 0:\n    while True: os.write(2, b'x')\nprint('done')"
+    for _ in range(5):
+        verdict, result = run("python", code)
+        assert (verdict, result["stdout"], result["exit_code"]) == (None, "done\n", 0)
+        assert result["memory_kb"] > 0 and "@@sandbox" not in result["stderr"]
 
 
 def test_memory_bomb():

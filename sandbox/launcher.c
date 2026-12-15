@@ -3,10 +3,14 @@
  * to stderr that tells the runner the CPU time, the peak memory and how often the kernel's out-of-memory killer
  * acted in this container.
  *
+ * When the program ends, processes that it left behind are killed before the line is written. Otherwise they could
+ * still print something after it, and the runner would not find the line at the end.
+ *
  * The program cannot stop this process: inside a container, process 1 ignores signals from the other processes.
  * A program can print a fake line, but the runner only reads the last one, which is always ours. The time limit and
  * the verdict never depend on the time or memory printed here.
  */
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -37,6 +41,9 @@ int main(int argc, char **argv) {
     pid_t done;
     while ((done = wait(&status)) != child)   /* also collects orphans of the student's program */
         if (done < 0) return 127;
+
+    kill(-1, SIGKILL);          /* everything in this container except this process */
+    while (wait(NULL) > 0) {}   /* returns an error when nobody is left */
 
     struct rusage use;
     getrusage(RUSAGE_CHILDREN, &use);

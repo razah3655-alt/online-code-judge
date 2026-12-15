@@ -18,6 +18,7 @@ from datetime import datetime
 import docker
 from docker.errors import APIError, NotFound
 from docker.types import LogConfig, Ulimit
+from requests.exceptions import RequestException
 
 log = logging.getLogger("runner")
 client = docker.from_env(timeout=60, max_pool_size=40)
@@ -58,6 +59,11 @@ LANGUAGES = {
 REPORT = re.compile(rb"\n@@sandbox cpu_ms=(\d+) memory_kb=(\d+) oom_kills=(\d+)\n$")
 
 workspaces: dict[str, float] = {}  # volume name -> time it was created
+unremoved: set[str] = set()  # ids of containers that Docker could not remove yet; cleanup_loop tries again
+
+
+class SandboxError(Exception):
+    """A fault of the platform, never of the student. The worker tries again."""
 
 
 def sandbox_options(image: str, command: list[str], volume: str, writable: bool, memory_mb: int, tmp_mb: int) -> dict:
@@ -138,6 +144,18 @@ def seconds_between(started: str, finished: str) -> float:
     return max(0.0, (parse(finished) - parse(started)).total_seconds())
 
 
+def remove_container(container_id: str) -> None:
+    try:
+        client.api.remove_container(container_id, force=True, v=True)
+    except NotFound:
+        pass
+    except (APIError, RequestException):
+        log.warning("container %s could not be removed yet", container_id[:12])
+        unremoved.add(container_id)
+        return
+    unremoved.discard(container_id)
+
+
 def execute(options: dict, stdin: bytes, seconds: float, files: bytes | None = None) -> dict:
     container = client.containers.create(**options)
     try:
@@ -149,38 +167,51 @@ def execute(options: dict, stdin: bytes, seconds: float, files: bytes | None = N
         stream = attached._sock
         try:
             container.start()
+            started = time.monotonic()
             # A little more than the limit, because the exact time is measured from Docker's own timestamps below.
-            stdout, stderr, ended = exchange(stream, stdin, time.monotonic() + seconds + 0.3)
+            stdout, stderr, ended = exchange(stream, stdin, started + seconds + 0.3)
+            elapsed_ms = round((time.monotonic() - started) * 1000)
             if ended != "finished":
                 # Hang up first. Docker finishes writing pending output before it completes a kill, so with a
                 # connection that nobody reads any more the kill would hang.
                 stream.shutdown(socket.SHUT_RDWR)
                 try:
                     container.kill()
-                except APIError:
-                    pass  # it ended by itself at the same moment
+                except (APIError, RequestException):
+                    pass  # it ended by itself at the same moment, or it is dying slowly, see below
         finally:
             stream.close()
             attached.close()
-        container.wait(timeout=30)
+        try:
+            container.wait(timeout=30 if ended == "finished" else 2)
+        except RequestException:
+            if ended == "finished":
+                raise
         container.reload()
         state = container.attrs["State"]
-    finally:
-        try:
-            container.remove(force=True, v=True)
-        except NotFound:
-            pass
+        time_ms = round(seconds_between(state["StartedAt"], state["FinishedAt"]) * 1000)
+        dying = state["Running"]
+        if dying:
+            # A fork bomb that filled its memory can need many seconds to die after the kill. We stopped it, so
+            # the facts are known and the verdict does not have to wait. cleanup_loop removes the container.
+            state["ExitCode"], time_ms = 137, elapsed_ms
+            unremoved.add(container.id)
+    except BaseException:
+        remove_container(container.id)
+        raise
+    if not dying:
+        remove_container(container.id)
 
     report = REPORT.search(stderr)
     if report:
         stderr = stderr[: report.start()]
     if ended == "finished" and not report and not state["OOMKilled"] and state["ExitCode"] not in (0, 137):
-        raise RuntimeError("the sandbox did not start correctly")
+        raise SandboxError("the sandbox did not start correctly")
     return {
         "exit_code": state["ExitCode"],
         "stdout": stdout.decode("utf-8", "replace"),
         "stderr": stderr.decode("utf-8", "replace"),
-        "time_ms": round(seconds_between(state["StartedAt"], state["FinishedAt"]) * 1000),
+        "time_ms": time_ms,
         "memory_kb": int(report[2]) if report else 0,
         "timed_out": ended == "timeout",
         "output_exceeded": ended == "output",
@@ -235,27 +266,30 @@ def delete_workspace(volume: str) -> None:
         client.volumes.get(volume).remove(force=True)
     except NotFound:
         pass
-    workspaces.pop(volume, None)  # only now, so that cleanup_loop tries again if the removal failed
+    except (APIError, RequestException):
+        log.warning("volume %s could not be removed yet", volume)  # a dying container still uses it
+        workspaces[volume] = 0  # old enough for cleanup_loop, which tries again
+        return
+    workspaces.pop(volume, None)
 
 
 def remove_leftovers() -> None:
     """At start-up nothing can be in use, so everything with our label is left over from a crash."""
     labels = {"label": f"online-judge.owner={OWNER}"}
     for container in client.containers.list(all=True, filters=labels):
-        container.remove(force=True, v=True)
+        remove_container(container.id)
     for volume in client.volumes.list(filters=labels):
-        volume.remove(force=True)
+        delete_workspace(volume.name)
 
 
 def cleanup_loop() -> None:
     while True:
         time.sleep(60)
+        for container_id in list(unremoved):
+            remove_container(container_id)
         for volume, created in list(workspaces.items()):
             if time.time() - created > WORKSPACE_LIFETIME:
-                try:
-                    delete_workspace(volume)
-                except APIError:
-                    log.warning("could not remove an old workspace")
+                delete_workspace(volume)
 
 
 def start() -> None:
