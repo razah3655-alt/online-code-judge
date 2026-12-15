@@ -1,17 +1,58 @@
+import logging
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.access import enforce_access
 from app.config import get_settings
 from app.logs import setup_logging
+from app.routers import admin, auth
 from app.services import health
 
 setup_logging()
 get_settings().check_production()
+log = logging.getLogger("web")
 
-app = FastAPI(title="Online Code Judge", docs_url=None, redoc_url=None, openapi_url=None)
+# enforce_access runs for every route below and refuses anything it does not know.
+app = FastAPI(title="Online Code Judge", docs_url=None, redoc_url=None, openapi_url=None,
+              dependencies=[Depends(enforce_access)])
+
+HEADERS = {
+    # Monaco adds its own style elements, which is why inline styles are allowed. Inline scripts are not.
+    "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                               "font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; "
+                               "base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "same-origin",
+}
+
+
+@app.middleware("http")
+async def add_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.update(HEADERS)
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.exception_handler(RequestValidationError)
+def invalid_request(_: Request, error: RequestValidationError) -> JSONResponse:
+    """Say which field is wrong without repeating what was sent."""
+    parts = [f"{'.'.join(str(p) for p in e['loc'] if p != 'body') or 'request'}: {e['msg']}" for e in error.errors()]
+    return JSONResponse({"detail": "; ".join(parts)}, status_code=422)
+
+
+@app.exception_handler(Exception)
+def unexpected_error(request: Request, error: Exception) -> JSONResponse:
+    log.error("unexpected error on %s %s", request.method, request.scope.get("path"),
+              exc_info=(type(error), error, error.__traceback__))
+    return JSONResponse({"detail": "Something went wrong on our side. Please try again."},
+                        status_code=500, headers=HEADERS)
 
 
 @app.get("/live")
@@ -26,12 +67,15 @@ def health_check() -> JSONResponse:
     return JSONResponse(report, status_code=200 if report["status"] == "ok" else 503)
 
 
+app.include_router(auth.router)
+app.include_router(admin.router)
+
 frontend = Path(get_settings().frontend_dir)
 if (frontend / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=frontend / "assets"))
 
 
-@app.get("/{path:path}", include_in_schema=False)
+@app.get("/{path:path}")
 def frontend_page(path: str):
     """Every other address belongs to the React router."""
     if path.startswith("api/"):
