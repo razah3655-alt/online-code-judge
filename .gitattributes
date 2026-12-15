@@ -1,0 +1,7 @@
+# Shell scripts and Dockerfiles break inside Linux containers if Windows adds CRLF.
+* text=auto eol=lf
+*.pdf binary
+*.docx binary
+*.png binary
+*.ico binary
+*.zip binary
