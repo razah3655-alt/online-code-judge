@@ -5,7 +5,7 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 
 - **Tool and model** of every entry: Claude Code with Claude Opus 5.5 (`claude-opus-5-5`). In entries 19 to 21 and 24 Claude Code
   also sent tasks to a second model, which is named there.
-- **Member** of every entry: Zaeem (48285), who ran all of these sessions.
+- **Member** of every entry: Zaeem Ul Hassan (48285), who ran all of these sessions.
 - **What you changed** describes what Claude changed after finding the problem. What Zaeem decided and checked is in
   section 7.6 of the report.
 - Three long prompts started most of the work. They are at the end as P1, P2 and P3.

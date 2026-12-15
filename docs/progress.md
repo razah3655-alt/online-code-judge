@@ -19,7 +19,7 @@ to 11 were merged into main in the order of the table, with merge commits.
 
 The AI judge and the test case assistant ran with the real model `gemini-3.5-flash-lite`, see `prompt-results`.
 
-Zaeem did all of this work. The commits come from the account `zaym48285`, the merges from Zaeem's second account
+Zaeem Ul Hassan (48285) did all of this work. The commits come from the account `zaym48285`, the merges from Zaeem's second account
 `razah3655-alt`. There was no review by another person.
 
 Still open: requirement 6.3 is not met, because all commits and merges are from one member. A check on another computer is
