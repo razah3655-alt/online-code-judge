@@ -9,7 +9,7 @@
 | 5 Student features | phase-5-student | API done |
 | 6 AI judge and test case assistant | phase-6-ai | API done |
 | 6b Judge and student pages | phase-6-pages | written, builds without errors, not yet tested in a browser |
-| 7 Browser test of the complete journey | phase-7-tests | test_journey.py is written, not yet run |
+| 7 Browser test of the complete journey | phase-7-tests | test_journey.py passes on its own (2 passed), full suite next |
 | 8 README, requirements, decisions, final check | phase-8-readme | not started |
 
 There is no Git remote yet, so each phase branches from the previous one and no pull request could be opened.

@@ -123,13 +123,13 @@ def create_problem(judge: Page) -> None:
     judge.get_by_role("button", name="Close", exact=True).click()
     judge.get_by_label("Import JSON").set_input_files(
         {"name": "hidden.json", "mimeType": "application/json", "buffer": json.dumps(HIDDEN).encode()})
-    expect(judge.get_by_text("2 public and 8 hidden test cases", exact=True)).to_be_visible()
+    expect(judge.get_by_text("draft 2 public and 8 hidden test cases", exact=True)).to_be_visible()
     expect(judge.get_by_role("button", name="Publish")).to_be_disabled()  # not checked yet
 
     # The AI proposes inputs, the reference solution adds the outputs, the judge approves one.
     judge.get_by_role("button", name="Propose test cases").click()
     judge.get_by_role("button", name="Add as hidden").first.click(timeout=60_000)
-    expect(judge.get_by_text("2 public and 9 hidden test cases", exact=True)).to_be_visible()
+    expect(judge.get_by_text("draft 2 public and 9 hidden test cases", exact=True)).to_be_visible()
 
     judge.get_by_role("button", name="Run reference check").click()
     expect(judge.get_by_text("passed all 11 test cases")).to_be_visible(timeout=90_000)
@@ -174,7 +174,8 @@ def solve(student: Page, access_code: str) -> None:
 
 def review_and_release(judge: Page) -> None:
     judge.get_by_role("link", name="Submissions", exact=True).first.click()
-    judge.get_by_role("link", name="#2", exact=True).click()
+    expect(judge.get_by_role("row").filter(has_text="Wrong Answer")).to_contain_text("1 of 11")
+    judge.get_by_role("row").filter(has_text="Accepted").get_by_role("link").click()
     expect(judge.get_by_text("Likely correct")).to_be_visible(timeout=60_000)
     judge.get_by_label("Feedback for the student").fill("Well done.")
     judge.get_by_role("button", name="Save review").click()
@@ -204,9 +205,9 @@ def test_complete_journey(db, new_page):
     expect(admin.get_by_role("heading", name="System health")).to_be_visible()
     admin.get_by_role("link", name="Accounts").click()
     for name, address, role in (("Jo Judge", judge_email, "teacher"), ("Sam Student", student_email, "student")):
-        admin.get_by_label("Name").fill(name)
-        admin.get_by_label("Email").fill(address)
-        admin.get_by_label("Role").select_option(role)
+        admin.get_by_label("Name", exact=True).fill(name)
+        admin.get_by_label("Email", exact=True).fill(address)
+        admin.get_by_label("Role", exact=True).select_option(role)
         admin.get_by_role("button", name="Create and invite").click()
         expect(admin.get_by_role("cell", name=address)).to_be_visible()
 
