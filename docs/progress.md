@@ -14,4 +14,4 @@
 
 There is no Git remote yet, so each phase branches from the previous one and no pull request could be opened.
 
-Still missing: `README.md`, `docs/requirements.md`, `docs/decisions.md`, `docs/ai-usage-log.md`, the fresh clone check.
+The documents are written. The fresh clone check is running.
