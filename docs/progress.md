@@ -12,7 +12,8 @@
 | 7 Browser test and full suite | phase-7-tests | done: 279 passed, 0 failed, 0 skipped, see test-output.txt |
 | 8 README, requirements, decisions, final check | phase-8-readme | done: fresh clone starts, migrates, seeds twice and passes 279 tests, 0 failed, 0 skipped |
 
-There is no Git remote yet, so each phase branches from the previous one and no pull request could be opened.
+All branches are on GitHub: https://github.com/razah3655-alt/online-code-judge. Each phase branches from the previous one. Merge them in the
+order of the table, with merge commits. Pull request 1 (phase 1) is open and waits for a review.
 
-Still open: the GitHub remote, pull requests, commits by the second member, a run with a real AI model, a check on another
+Still open: the other pull requests, commits by the second member, a run with a real AI model, a check on another
 computer, and the report with screenshots. Everything that is not "pass" is in `requirements.md`.

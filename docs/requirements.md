@@ -55,9 +55,9 @@ Evidence names a test in `backend/tests` (all results are in `test-output.txt`) 
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 6.1 | Public GitHub repository | fail | There is no remote yet. The group must create it |
+| 6.1 | Public GitHub repository | pass | https://github.com/razah3655-alt/online-code-judge |
 | 6.2 | Source, compose file, Dockerfiles, seed, tests, versioned prompts, README | pass | in this repository |
-| 6.3 | Branches and pull requests, commits from both members | fail | One branch per phase exists. No pull request, and all commits are from one member |
+| 6.3 | Branches and pull requests, commits from both members | partial | One branch per phase, pull request 1 is open. All commits are still from one member |
 | 6.4 | README content | pass | `README.md` |
 | 6.5 | Works from a fresh clone on another computer with only Docker | partial | Works from a fresh clone on the same computer, see below. Another computer is not tested |
 

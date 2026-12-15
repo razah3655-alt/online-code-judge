@@ -19,7 +19,7 @@ flags suspicious solutions. The teacher always has the final say.
 You only need Docker with Docker Compose 2.24 or newer. Ports 8000 and 8025 must be free.
 
 ```
-git clone <address of this repository> online-judge
+git clone https://github.com/razah3655-alt/online-code-judge.git online-judge
 cd online-judge
 docker compose up -d --build --wait
 ```

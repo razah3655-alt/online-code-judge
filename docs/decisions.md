@@ -39,6 +39,6 @@ would reduce this further. They are not used because they need setup on the host
 
 - The complete journey in the browser test covers the main path. Other pages are covered through their API only.
 - The mock is not a real AI. Results of the prompt versions with it say nothing about a real model.
-- No pull request could be opened so far, because the repository has no remote.
+- The repository got its remote only after phase 8, so the pull requests were opened after the work, not during it.
 - Left for the final submission, as section 5 of the assignment allows: CI, ZAP scan, simulation test, coverage report,
   integrity monitoring, hints, leaderboard, analytics and the Responsible AI report.
