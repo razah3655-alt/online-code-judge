@@ -7,7 +7,7 @@ export class ApiError extends Error {
 }
 
 /** Every call goes through here. The custom header is what protects the API against cross-site requests. */
-export async function api<T = any>(path: string, method = "GET", body?: unknown): Promise<T> {
+export async function api<T = any>(path: string, method = "GET", body?: unknown, keepalive = false): Promise<T> {
   const headers: Record<string, string> = { "X-Requested-With": "judge" };
   const isFile = body instanceof FormData;
   if (body !== undefined && !isFile) headers["Content-Type"] = "application/json";
@@ -16,6 +16,7 @@ export async function api<T = any>(path: string, method = "GET", body?: unknown)
     response = await fetch(`/api${path}`, {
       method,
       headers,
+      keepalive, // lets a small request finish although the page is being closed
       body: isFile ? (body as FormData) : body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
