@@ -3,11 +3,11 @@
 Fields follow section 7.3 of the assignment. Entries 1 to 12 were written on 2026-12-15, after the work, from the saved
 session transcripts and the Git history. Nothing is invented: where a field has little to say, it says so.
 
-- **Tool and model** of every entry: Claude Code with Claude Opus 5.5 (`claude-opus-5-5`). In entries 19 to 21 Claude Code
+- **Tool and model** of every entry: Claude Code with Claude Opus 5.5 (`claude-opus-5-5`). In entries 19 to 21 and 24 Claude Code
   also sent tasks to a second model, which is named there.
-- **Member** of every entry: Zaeem (48285), who ran all of these sessions.
-- **What you changed** describes what Claude changed after finding the problem. What the members decided and checked
-  themselves is in section 7.6 of the report.
+- **Member** of every entry: Zaeem Ul Hassan (48285), who ran all of these sessions.
+- **What you changed** describes what Claude changed after finding the problem. What Zaeem decided and checked is in
+  section 7.6 of the report.
 - Three long prompts started most of the work. They are at the end as P1, P2 and P3.
 
 ### 1. Foundation
@@ -155,7 +155,8 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 ### 18. Terminal screenshots and pull requests 2 to 9
 - **Date:** 2026-12-15. **Prompt used:** "open a real, visible PowerShell window in the project folder, run the real
   command, wait for it to finish, and capture only that window", and "Open the remaining pull requests in order"
-- **Task:** Three terminal screenshots, and one pull request after the other for the partner to merge
+- **Task:** Three terminal screenshots, and one pull request after the other, merged by Zaeem with a second GitHub
+  account
 - **Summary of the output:** Screenshots of the start, the seed and a full test run (279 passed, 0 failed), and pull
   requests 2 to 9. After the last merge, main had the same files as phase-8-readme
 - **What was wrong or missing:** The seed picture was mostly empty, and the normal prompt would have shown the Windows
@@ -203,6 +204,27 @@ session transcripts and the Git history. Nothing is invented: where a field has 
   also did not stop the commit when it reported a problem
 - **What you changed:** The check now reads the real key and stops the work if it finds it. It found the key in no file and
   in no commit
+
+### 23. Correction of who did the work
+- **Date:** 2026-12-16. **Prompt used:** "Both GitHub accounts, zaym48285 and razah3655-alt, are mine. I did all the work so
+  far, including every merge"
+- **Task:** Correct the report and the documents
+- **Summary of the output:** Corrected names, section 7.6, requirement 6.3 and the progress file
+- **What was wrong or missing:** The report said that the second member had merged the pull requests. Requirement 6.3 was
+  marked as partial because of that
+- **What you changed:** The merges are now described as Zaeem's work with a second account. Requirement 6.3 is not met
+
+### 24. Five checks in the running app
+- **Date:** 2026-12-16. **Prompt used:** "Run the five checks yourself in the real app with Playwright, using student10"
+- **Task:** Automated checks by Claude Code: the three logins, a correct solution, an endless loop, a failed hidden test case,
+  and the emails
+- **Summary of the output:** All five passed. For a hidden case the server sent only its number, the mark "hidden" and the
+  verdict. No hidden data was found in the pages, the server's answers or the emails
+- **What was wrong or missing:** Two mistakes in the check, none in the app. It read the server's answers too late, and it
+  took the number 100000 for a leak, although the public text of the problem contains it. The AI judge gave the same wrong
+  solution 20, 70 and 25 points in three submissions
+- **What you changed:** Corrected the check and ran it again. The app was not changed. The unstable AI score is now in the
+  report
 
 ## Prompts
 

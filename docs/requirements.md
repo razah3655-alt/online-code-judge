@@ -57,7 +57,7 @@ Evidence names a test in `backend/tests` (all results are in `test-output.txt`) 
 |---|---|---|---|
 | 6.1 | Public GitHub repository | pass | https://github.com/razah3655-alt/online-code-judge |
 | 6.2 | Source, compose file, Dockerfiles, seed, tests, versioned prompts, README | pass | in this repository |
-| 6.3 | Branches and pull requests, commits from both members | partial | One branch per phase, pull requests 1 to 10 are merged. The second member made the merge commits, all other commits are from one member |
+| 6.3 | Branches and pull requests, commits from both members | fail | Not met. There is one branch per phase, and pull requests 1 to 11 are merged. But all commits and all merges are from one member, Zaeem, who merged with a second GitHub account (`razah3655-alt`) |
 | 6.4 | README content | pass | `README.md` |
 | 6.5 | Works from a fresh clone on another computer with only Docker | partial | Works from a fresh clone on the same computer, see below. Another computer is not tested |
 

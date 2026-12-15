@@ -15,8 +15,12 @@
 | Real AI model, prompt version 4, final report | real-model-and-report | done |
 
 All branches are on GitHub: https://github.com/razah3655-alt/online-code-judge. Pull requests 1
-to 9 were merged into main in the order of the table, with merge commits. After that, main had the same files as phase-8-readme.
+to 11 were merged into main in the order of the table, with merge commits.
 
 The AI judge and the test case assistant ran with the real model `gemini-3.5-flash-lite`, see `prompt-results`.
 
-Still open: commits by the second member apart from the merges, and a check on another computer. Everything that is not "pass" is in `requirements.md`.
+Zaeem Ul Hassan (48285) did all of this work. The commits come from the account `zaym48285`, the merges from Zaeem's second account
+`razah3655-alt`. There was no review by another person.
+
+Still open: requirement 6.3 is not met, because all commits and merges are from one member. A check on another computer is
+also missing. Everything that is not "pass" is in `requirements.md`.

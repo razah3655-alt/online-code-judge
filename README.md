@@ -2,7 +2,7 @@
 
 | Group member | Roll number |
 |---|---|
-| Zaeem | 48285 |
+| Zaeem Ul Hassan | 48285 |
 | Syed Hassan Raza | 65700 |
 
 ## What it is

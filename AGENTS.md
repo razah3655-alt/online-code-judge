@@ -5,7 +5,7 @@ Decisions are recorded in `docs/decisions.md`, requirements in `docs/requirement
 If work is interrupted, read `docs/progress.md` and continue from there.
 
 ## Group
-- Member A: Zaeem, roll 48285
+- Member A: Zaeem Ul Hassan, roll 48285
 - Member B: Syed Hassan Raza, roll 65700
 
 ## Stack
