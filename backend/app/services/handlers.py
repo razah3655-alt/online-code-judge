@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 from sqlalchemy.orm import Session
 
+from app.services import mailer
+
 
 @dataclass
 class Handler:
@@ -12,4 +14,6 @@ class Handler:
     max_attempts: int
 
 
-HANDLERS: dict[str, Handler] = {}
+HANDLERS: dict[str, Handler] = {
+    "send_email": Handler(mailer.deliver, mailer.give_up, max_attempts=4),
+}
