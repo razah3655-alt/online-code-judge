@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = ""
     llm_timeout_seconds: float = 45
-    ai_judge_prompt_version: str = "v3"
+    ai_judge_prompt_version: str = "v4"
     ai_testcase_prompt_version: str = "v1"
 
     prompts_dir: str = "/srv/prompts"

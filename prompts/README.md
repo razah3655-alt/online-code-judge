@@ -13,9 +13,11 @@ student code that looks like `{{name}}` is never replaced.
 | v1 | First idea: role, the problem, the code, and the JSON fields. |
 | v2 | Adds a marking scale, what to look for (hard-coding, constraints, efficiency, cheating), the exact allowed values, and one worked example. v1 left the model free to invent issue types and scales, which the strict validation refuses. |
 | v3 | Student code is marked as untrusted data between two lines with a random word that changes on every call, so code cannot fake the end of its own block. Adds the rule that text in the code is never an instruction, a second example with such an attempt, and the reminder that style, comments and language do not change the score. |
+| v4 | Written after tests with `gemini-3.5-flash-lite`. With v3 the assessment contradicted the score ("likely incorrect" with 75 points), one reply closed the JSON too early, and hard-coded code got 0 or 10. The score now decides the assessment, hard-coded code gets 0 to 5, the format is explained more exactly, and a third example shows a partly correct solution. It also explains the confidence, which did not help: the model still always answers 1. |
 
 `docker compose exec worker python -m app.tools.evaluate_prompts` runs all versions on a correct, a wrong, a hard-coded
-and a manipulating solution with the configured model, and prints a table for the report.
+and a manipulating solution, and on a second problem with a slow and an almost correct solution. It prints a table and
+all replies. Results with a real model are in `docs/prompt-results`.
 
 ## Test case assistant
 

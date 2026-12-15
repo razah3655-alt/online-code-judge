@@ -11,10 +11,12 @@
 | 6b Judge and student pages | phase-6-pages | done, covered by the browser test |
 | 7 Browser test and full suite | phase-7-tests | done: 279 passed, 0 failed, 0 skipped, see test-output.txt |
 | 8 README, requirements, decisions, final check | phase-8-readme | done: fresh clone starts, migrates, seeds twice and passes 279 tests, 0 failed, 0 skipped |
-| Report and screenshots | docs-report | draft, the open points are marked yellow in `AI_Usage_Report.docx` |
+| Report and screenshots | docs-report | done |
+| Real AI model, prompt version 4, final report | real-model-and-report | done |
 
 All branches are on GitHub: https://github.com/razah3655-alt/online-code-judge. Pull requests 1
 to 9 were merged into main in the order of the table, with merge commits. After that, main had the same files as phase-8-readme.
 
-Still open: a run with a real AI model, commits by the second member apart from the merges, a check on another computer,
-and the open points of the report. Everything that is not "pass" is in `requirements.md`.
+The AI judge and the test case assistant ran with the real model `gemini-3.5-flash-lite`, see `prompt-results`.
+
+Still open: commits by the second member apart from the merges, and a check on another computer. Everything that is not "pass" is in `requirements.md`.
