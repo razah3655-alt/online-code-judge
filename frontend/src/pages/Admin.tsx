@@ -122,6 +122,9 @@ export function AdminUsers() {
           u.role === "admin" ? "" : (
             <div className="actions">
               <button onClick={() => setEditing({ ...u })}>Edit</button>
+              {!u.verified && (
+                <button onClick={() => act(`/admin/users/${u.id}/invite`, "POST", undefined, "Invitation sent again.")}>
+                  Invite again</button>)}
               <button onClick={() => act(`/admin/users/${u.id}`, "PATCH", { is_active: !u.is_active }, "Account updated.")}>
                 {u.is_active ? "Deactivate" : "Activate"}</button>
               <button className="danger" onClick={() => remove(u)}>Delete</button>
