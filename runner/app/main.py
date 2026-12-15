@@ -1,12 +1,16 @@
 """Small internal API in front of the sandbox. Only the worker can reach it, and it needs the shared token."""
+import logging
 import os
 import secrets
 import threading
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from docker.errors import DockerException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+from requests.exceptions import RequestException
 
 from app import sandbox
 
@@ -29,6 +33,15 @@ def check_token(x_runner_token: Annotated[str, Header()] = "") -> None:
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 protected = [Depends(check_token)]
+
+
+@app.exception_handler(sandbox.SandboxError)
+@app.exception_handler(DockerException)
+@app.exception_handler(RequestException)
+def platform_fault(_: Request, error: Exception) -> JSONResponse:
+    """A normal answer. An unhandled error would also cut the connection, and the next request on it would fail too."""
+    logging.getLogger("runner").error("platform fault", exc_info=error)
+    return JSONResponse({"detail": "platform fault"}, 503)
 
 
 class CompileRequest(BaseModel):
