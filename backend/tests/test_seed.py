@@ -28,6 +28,7 @@ def test_seed_creates_everything_and_twice_changes_nothing(db):
         assert sum(c.is_public for c in problem.cases) >= 2 and sum(not c.is_public for c in problem.cases) >= 8
         assert set(problem.starter_code) == set(LANGUAGES) and problem.reference_code
         assert (problem.reference_status, problem.status) == ("passed", "published"), problem.reference_report
+    assert [p.title for p in problems if p.stop_on_first_failure] == ["Prime Check"]  # for the demo, see seed_data
     test = db.scalar(select(Test))
     assert test.access_code and db.scalar(select(func.count(Enrolment.id)).where(Enrolment.test_id == test.id)) == 10
 

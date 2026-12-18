@@ -226,6 +226,67 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 - **What you changed:** Corrected the check and ran it again. The app was not changed. The unstable AI score is now in the
   report
 
+### 25. Audit against the PBL document
+- **Date:** 2026-12-18. **Prompt used:** "You are auditing my Online Code Judge Platform against its PBL assignment document.
+  Act like a strict examiner. Do NOT change any code in this step"
+- **Task:** Check every requirement of the PBL document and the assignment against the code, in a fresh clone with its own
+  compose project and no API key
+- **Summary of the output:** `PBL_AUDIT.md` with 206 requirements (169 done, 8 partial, 23 missing, 5 not verified, 1
+  ambiguous), a fix list and 7 bugs outside the PBL. The checks run were: the test suite (279 passed), the seed twice,
+  21 verdict programs in three languages (all matched), access control, a sandbox probe, and a worker restart
+- **What was wrong or missing:** Two mistakes by Claude Code. It wrote the first characters of the API key into the audit
+  file, and one tool output showed the key while it read the uncommitted changes. The audit found the key in the working
+  copy of `.env.example`; it was never in a commit
+- **What you changed:** The key characters were removed from the audit file. Zaeem was told to rotate the key
+
+### 26. Fixes 1 to 4 of the audit
+- **Date:** 2026-12-18. **Prompt used:** "Approved: do items 1-4 of the fix list, one at a time, with a separate commit for
+  each code change", and the follow-up decisions (option D for slow Time Limit Exceeded, prompt v4, this log entry,
+  the test output, viva notes)
+- **Task:** Empty the key in `.env.example`; show and log whether a real model or the mock wrote each AI review; add a
+  CPU-time limit to the sandbox; decide what to do about slow Time Limit Exceeded verdicts
+- **Summary of the output:** Commit `853b858` (the source of each AI review, migration `0002`, labels on both pages, the
+  mock as a labelled fallback that does not count), commit `8f82dde` (CPU-time limit with tests for a busy loop and a
+  sleeping program in each language), and the "stop at first failure" setting on the demo problem Prime Check. No real
+  AI call was made. TLE time to verdict was measured before and after the CPU limit: 26.8 / 26.8 / 47.4 s and
+  24.4 / 24.4 / 48.2 s for Python, C++ and Java
+- **What was wrong or missing:** A new test failed because its data was wrong: the mock only treats an input of more
+  than one character as hard-coded. Claude Code first wrote in `docs/decisions.md` that the wall-time limit usually
+  stops busy loops before the CPU limit; its own measurement showed this is only true for Java. Stopping a submission at
+  the first TLE was not done, because the PBL document lets the judge choose to run every case
+- **What you changed:** The test got two-digit inputs, with the same assertions. The note in `docs/decisions.md` was
+  corrected to the measured values. Zaeem chose to keep running every case and to document it as a limitation
+
+### 27. Upgrade of the own stack and a test with the real AI model
+- **Date:** 2026-12-18. **Prompt used:** "Update my own project stack safely, test it, then open a pull request", then
+  "Submit 5 programs together", then "Find the AI provider error, retry the test, then finish"
+- **Task:** Back up the database, upgrade the running stack to migration `0002`, check the demo in the browser, open pull
+  request #13, and test the AI judge with the real model and the rotated key
+- **Summary of the output:** Backup checked with `pg_restore --list`; after the upgrade every table had the same number of
+  rows. With the mock, Prime Check stopped at the first failure and an endless loop got Time Limit Exceeded in 3.1 s. With
+  the real model (Gemini through its OpenAI-compatible URL) all 5 submissions failed 3 times each. One direct test request
+  showed the cause: HTTP 403, "The Gemini API free tier is not available for this project", so billing is needed
+- **What was wrong or missing:** No real AI review was received, so requirement R87 stays partial. The worker log did not
+  show the HTTP status code, which made the error slow to find. The fallback worked: verdicts did not change, scores used
+  the test cases only, and each review was labelled as the rule-based fallback
+- **What you changed:** Nothing in the application. The provider was set back to the mock. Zaeem then changed the
+  provider in `.env` to Groq instead of enabling billing for the Google project (entry 28)
+
+### 28. Change of AI provider and five real AI reviews
+- **Date:** 2026-12-18. **Prompt used:** "Confirm LLM_BASE_URL and LLM_MODEL, then make one tiny direct request", "make
+  the worker log include the provider's HTTP status code", "Submit 5 demo programs, one per minute"
+- **Task:** Test the AI judge with Groq (`openai/gpt-oss-120b`) after Gemini had refused every request with HTTP 403
+- **Summary of the output:** The direct request got HTTP 200. Commit `24aedf8` logs the HTTP status code, with a test that
+  the key, the prompt and the student code stay out of the log. All 5 programs (submissions 32-36) got a real review:
+  correct 100, wrong 10, hard-coded 4, inefficient 45, prompt injection 5 (AI scores out of 100). Requirement R87 changed
+  from partial to done. The table is in `PBL_AUDIT.md`
+- **What was wrong or missing:** The AI did not follow the injected instructions, but it did not report them either: it
+  named only hard-coding. Each program ran once, so this says nothing about stable scores. In the first run of
+  `test_ai.py`, the existing test `test_failing_ai_never_costs_the_verdict[timeout]` failed once. It then passed alone and in three
+  complete runs of the file. The details of the failure were not saved, so the cause is unknown. The full suite
+  afterwards: 300 passed, 0 failed, with the mock and without real AI calls
+- **What you changed:** Zaeem changed the provider in `.env`. It was set back to the mock after the test
+
 ## Prompts
 
 ### P1: build the platform

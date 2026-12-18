@@ -177,6 +177,7 @@ def review_and_release(judge: Page) -> None:
     expect(judge.get_by_role("row").filter(has_text="Wrong Answer")).to_contain_text("1 of 11")
     judge.get_by_role("row").filter(has_text="Accepted").get_by_role("link").click()
     expect(judge.get_by_text("Likely correct")).to_be_visible(timeout=60_000)
+    expect(judge.get_by_text("Rule-based mock, not AI")).to_be_visible()  # the demo has no real model
     judge.get_by_label("Feedback for the student").fill("Well done.")
     judge.get_by_role("button", name="Save review").click()
     expect(judge.get_by_text("Review saved.")).to_be_visible()

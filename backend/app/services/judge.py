@@ -76,7 +76,7 @@ def judge(db: Session, submission_id: int) -> None:
         submission.flag_reasons, submission.reviewed = [], False
         wanted = problem.ai_weight > 0 and get_setting(db, "ai_enabled")
         db.merge(AiReview(submission_id=submission.id, status="pending" if wanted else "off", result=None,
-                          raw_response="", error="", model="", prompt_version=""))
+                          raw_response="", error="", model="", prompt_version="", source=""))
         if wanted:
             queue.enqueue(db, "ai", "ai_judge", submission.id)
 

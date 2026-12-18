@@ -65,4 +65,5 @@ def submission(item: Submission, detail: bool = True) -> dict:
             data["ai_feedback"] = {key: review.result[key] for key in (
                 "assessment", "reasoning", "time_complexity", "space_complexity", "quality_notes")}
             data["ai_feedback"]["issues"] = [issue["description"] for issue in review.result["issues"]]
+            data["ai_feedback"]["by_real_ai"] = review.source == "model"
     return data

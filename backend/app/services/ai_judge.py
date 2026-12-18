@@ -1,5 +1,6 @@
 """The AI judge: a second opinion after the execution engine. It can never block or change the verdict."""
 import json
+import logging
 import secrets
 from typing import Annotated, Literal
 
@@ -9,8 +10,10 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.languages import LANGUAGES
 from app.models import AiReview, Problem, Submission
-from app.services import llm, scoring, verdicts
+from app.services import llm, mock_llm, scoring, verdicts
 from app.services.platform import get_setting
+
+log = logging.getLogger("ai_judge")
 
 MAX_CODE = 30_000
 SUSPICIOUS = {
@@ -103,8 +106,9 @@ def review(db: Session, submission_id: int) -> None:
     version = get_settings().ai_judge_prompt_version
     system, user = build_prompt(submission, version)
     judged_at = submission.finished_at
-    entry.model, entry.prompt_version = llm.model_name(), version
+    entry.source, entry.model, entry.prompt_version = llm.source(), llm.model_name(), version
     db.commit()  # do not keep the database waiting during the call
+    log.info("submission %s is reviewed by %s", submission_id, llm.describe())
 
     answer = llm.complete(system, user)
     entry.raw_response = answer.replace("\x00", "�")[:50_000]
@@ -124,10 +128,25 @@ def review(db: Session, submission_id: int) -> None:
 
 
 def give_up(db: Session, submission_id: int, reason: str) -> None:
-    """The mark from the test cases stays as it is, and a teacher is asked to look."""
+    """The real model failed every attempt. As the PBL document asks, the AI part is marked unavailable, the score
+    uses the test cases only and a teacher is asked to look.
+
+    The rule-based mock then reads the code as a fallback. Its answer is shown to the judge, clearly labelled, and its
+    warnings are added to the flags, but it never changes the score.
+    """
     submission = db.get(Submission, submission_id)
     entry = db.get(AiReview, submission_id)
     if submission is None or entry is None or entry.status != "pending":
         return
     entry.status, entry.error = "unavailable", reason
     submission.flag_reasons = ["The AI judge was unavailable. The score uses the test cases only."]
+    if entry.source != llm.MODEL:
+        return  # the mock itself failed: there is nothing to fall back to
+    log.warning("submission %s: the real model failed (%s), using %s as a fallback", submission_id, reason,
+                mock_llm.NAME)
+    answer = mock_llm.complete(*build_prompt(submission, entry.prompt_version))
+    reply = parse_reply(answer, JudgeReply)
+    entry.source, entry.model = "mock_fallback", mock_llm.NAME
+    entry.result, entry.raw_response = json.loads(reply.model_dump_json()), answer
+    submission.flag_reasons += [f"Rule-based check, not AI: {text}"
+                                for text in flags(submission.verdict, submission.exec_fraction, reply)]

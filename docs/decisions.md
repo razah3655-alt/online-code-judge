@@ -42,5 +42,15 @@ would reduce this further. They are not used because they need setup on the host
   1 and says nothing. Its score is not stable: the same wrong solution got 20, 70 and 25 points. So the AI has a small
   weight in the marks, and the judge can override them. The mock is not a real AI, and its answers say nothing about a real model.
 - The repository got its remote only after phase 8, so the pull requests were opened after the work, not during it.
+- Time Limit Exceeded is slow when a problem runs every test case. Each failing case waits for its full limit, so a
+  submission with 10 cases takes about 24 s (Python, C++) or 48 s (Java) to get its verdict (measured on 2026-12-18).
+  The PBL document leaves "stop at the first failed test case or run all of them" to the judge per problem, and partial
+  marks need a result for every case, so the platform keeps running all cases. In the demo data only Prime Check stops
+  at the first failure, to show the faster path. Four such submissions use all four judge threads (`JUDGE_CONCURRENCY`).
+- Each sandbox has a CPU-time limit (the time limit rounded up to whole seconds) as well as the wall-time limit. With one
+  CPU the CPU time is never larger than the wall time. Measured on 2026-12-18 with a 2 s limit: Python and C++ busy loops
+  were stopped by the CPU limit after about 2.1 s, but a Java busy loop reaches the wall-time limit first, because
+  starting the Java machine takes wall time. A sleeping program uses no CPU, so only the wall-time limit stops it. The wall time includes starting the container, so a
+  correct program close to the limit can get Time Limit Exceeded on a very busy computer.
 - Left for the final submission, as section 5 of the assignment allows: CI, ZAP scan, simulation test, coverage report,
   integrity monitoring, hints, leaderboard, analytics and the Responsible AI report.

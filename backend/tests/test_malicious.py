@@ -26,6 +26,51 @@ def test_sleeping_does_not_avoid_the_time_limit():
     assert run("python", "import time; time.sleep(60)")[0] == "Time Limit Exceeded"
 
 
+BUSY_LOOPS = {
+    "python": "while True:\n    pass",
+    "cpp": "int main(){ volatile long i=0; while(true) i=i+1; }",
+    "java": "public class Main{public static void main(String[] a){long i=0; while(true) i++;}}",
+}
+SLEEPERS = {
+    "python": "import time\ntime.sleep(60)",
+    "cpp": "#include <unistd.h>\nint main(){ sleep(60); }",
+    "java": "public class Main{public static void main(String[] a) throws Exception {Thread.sleep(60000);}}",
+}
+READ_LIMITS = {
+    "python": "print(open('/proc/self/limits').read())",
+    "cpp": "#include <fstream>\n#include <iostream>\nint main(){ std::ifstream f(\"/proc/self/limits\"); "
+           "std::cout << f.rdbuf(); }",
+    "java": "public class Main{public static void main(String[] a) throws Exception {"
+            "System.out.print(new String(java.nio.file.Files.readAllBytes(java.nio.file.Path.of(\"/proc/self/limits\"))));}}",
+}
+
+
+@pytest.mark.parametrize("language", BUSY_LOOPS)
+def test_cpu_time_limit_is_set_by_the_kernel(language):
+    """Soft limit: the time limit rounded up to whole seconds. Hard limit: one second more."""
+    verdict, result = run(language, READ_LIMITS[language])
+    seconds = -(-runner_client.effective_limit(language, LIMIT_MS) // 1000)
+    line = next(line for line in result["stdout"].splitlines() if line.startswith("Max cpu time"))
+    assert verdict is None and line.split()[3:5] == [str(seconds), str(seconds + 1)]
+
+
+@pytest.mark.parametrize("language", BUSY_LOOPS)
+def test_busy_loop_gets_time_limit_exceeded(language):
+    verdict, result = run(language, BUSY_LOOPS[language])
+    limit = runner_client.effective_limit(language, LIMIT_MS)
+    assert verdict == "Time Limit Exceeded" and result["time_ms"] < limit + 2000
+    if not result["timed_out"]:  # stopped by the CPU limit before the wall-time limit: the CPU time is reported
+        assert result["cpu_ms"] >= limit * 0.9
+
+
+@pytest.mark.parametrize("language", SLEEPERS)
+def test_sleeping_program_is_stopped_by_the_wall_time_limit(language):
+    """Sleeping uses no CPU time, so only the wall-time limit can stop it."""
+    verdict, result = run(language, SLEEPERS[language])
+    limit = runner_client.effective_limit(language, LIMIT_MS)
+    assert verdict == "Time Limit Exceeded" and result["timed_out"] and result["time_ms"] < limit + 2000
+
+
 FORK_BOMBS = [
     ("python", "import os\nwhile True:\n    os.fork()"),
     ("cpp", "#include <unistd.h>\nint main(){ while(true) fork(); }"),

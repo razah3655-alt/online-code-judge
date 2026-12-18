@@ -131,6 +131,9 @@ PROBLEMS = [
     ),
     dict(
         title="Prime Check", difficulty="easy", tags=["math", "number theory"], marks=15,
+        # The only demo problem that stops at the first failed test case, so a slow or endless solution gets its
+        # verdict after one time limit instead of ten. The other problems run every case (see docs/decisions.md).
+        stop_on_first_failure=True,
         statement="Decide whether `n` is a **prime number**.",
         input_format="One integer `n`.", output_format="`YES` if `n` is prime, otherwise `NO`.",
         constraints="0 <= n <= 10^12", reference_language="cpp",

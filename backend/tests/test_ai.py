@@ -236,3 +236,56 @@ def test_assistant_may_not_send_expected_outputs(db, teacher, provider):
     run_jobs("ai")
     data = teacher.get(f"/api/staff/problems/{problem.id}").json()
     assert data["proposal_status"] == "failed" and db.query(CaseProposal).count() == 0
+
+
+def test_real_model_is_labelled(db, setup, provider):
+    review = judged(db, setup).ai_review
+    assert (review.status, review.source, review.model) == ("done", "model", "test-model")
+
+
+@pytest.mark.parametrize("missing", ["llm_api_key", "llm_model"])
+def test_without_key_or_model_the_mock_answers_and_says_so(db, setup, provider, monkeypatch, missing):
+    monkeypatch.setattr(get_settings(), missing, "")
+    assert "LLM_PROVIDER=openai but LLM_MODEL or LLM_API_KEY is empty" in llm.describe()
+    submission = judged(db, setup)
+    review = submission.ai_review
+    assert (review.status, review.source, review.model) == ("done", "mock", "mock-rules (no AI)")
+    assert provider.requests == []  # nothing left the server
+
+
+def test_failed_model_falls_back_to_a_labelled_mock_that_does_not_count(db, setup, provider):
+    provider.answer = 500
+    # The mock only recognises inputs longer than one character, so the public examples get two digits here.
+    for case, (given, expected) in zip(setup[0].cases[:2], [("12\n", "24\n"), ("50\n", "100\n")]):
+        case.input, case.expected_output = given, expected
+    db.commit()
+    submission = judged(db, setup, "print({'12': 24, '50': 100}[input()])")  # hard-coded: fails the hidden cases
+    review = submission.ai_review
+    assert len(provider.requests) == 3
+    assert (review.status, review.source, review.model) == ("unavailable", "mock_fallback", "mock-rules (no AI)")
+    assert review.result["issues"][0]["type"] == "hard_coded"
+    assert submission.score == round(10 * submission.exec_fraction, 2)  # test cases only, the mock does not count
+    assert "unavailable" in submission.flag_reasons[0]
+    assert "Rule-based check, not AI: The AI judge suspects hard-coded outputs." in submission.flag_reasons
+
+
+def test_students_are_told_when_no_ai_wrote_the_feedback(db, setup):
+    from app.models import now
+    from app.services import student_view
+    submission = judged(db, setup)  # conftest uses the mock
+    submission.enrolment.test.results_released_at = now()
+    db.commit()
+    assert student_view.submission(submission)["ai_feedback"]["by_real_ai"] is False
+
+
+@pytest.mark.parametrize("status", [401, 403, 429, 500])
+def test_log_shows_the_http_status_but_no_secret_prompt_or_code(provider, monkeypatch, caplog, status):
+    secrets = ["secret-key-123", "system-prompt-text", "student-code-text"]
+    monkeypatch.setattr(get_settings(), "llm_api_key", secrets[0])
+    # The worst case: the provider repeats everything it received.
+    monkeypatch.setattr(llm, "transport", httpx.MockTransport(
+        lambda request: httpx.Response(status, text=request.headers["authorization"] + request.content.decode())))
+    with caplog.at_level("DEBUG"), pytest.raises(llm.LLMError):
+        llm.complete(secrets[1], secrets[2])
+    assert f"HTTP status {status}" in caplog.text
+    assert not [secret for secret in secrets if secret in caplog.text]

@@ -11,7 +11,7 @@ from app.db import SessionLocal
 from app.logs import setup_logging
 from app.models import Job, now
 from app.redis_client import client
-from app.services import health, queue, runner_client
+from app.services import health, llm, queue, runner_client
 from app.services.attempts import finish_due_attempts
 from app.services.handlers import HANDLERS
 
@@ -83,6 +83,7 @@ def main() -> None:
     for thread in threads:
         thread.start()
     log.info("worker started with lanes %s", lanes)
+    log.info("AI judge and test case assistant use %s", llm.describe())
     for thread in threads:
         thread.join()
 

@@ -12,6 +12,9 @@ GOOD = {"exit_code": 0, "stdout": "", "stderr": "", "time_ms": 10, "timed_out": 
     ({"exit_code": 139}, "cpp", "Runtime Error"),
     ({"time_ms": 1001}, "python", "Time Limit Exceeded"),
     ({"timed_out": True, "exit_code": 137}, "python", "Time Limit Exceeded"),
+    ({"cpu_ms": 1001}, "python", "Time Limit Exceeded"),  # CPU time over the limit, even if the wall time was not
+    ({"cpu_ms": 1000, "exit_code": 152}, "java", "Time Limit Exceeded"),  # stopped by the kernel's CPU limit
+    ({"cpu_ms": 3000, "exit_code": 137}, "cpp", "Time Limit Exceeded"),  # ignored SIGXCPU, killed at the hard limit
     ({"out_of_memory": True, "exit_code": 137}, "cpp", "Memory Limit Exceeded"),
     ({"exit_code": 137}, "cpp", "Runtime Error"),  # 137 alone does not prove a memory problem
     ({"exit_code": 1, "stderr": "MemoryError"}, "python", "Memory Limit Exceeded"),

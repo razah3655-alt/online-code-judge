@@ -99,6 +99,12 @@ LLM_API_KEY=your-key
 LLM_MODEL=gpt-4o-mini
 ```
 
+Without `LLM_MODEL` or `LLM_API_KEY`, the mock answers instead (for a local server without a key, such as Ollama, set
+`LLM_API_KEY=none`). The worker log names the model in use when it starts, and every AI review on the judge's page is
+marked "Real AI model", "Rule-based mock, not AI" or "Rule-based fallback, not AI, not counted". The fallback appears
+when the real model fails three times: the score then uses the test cases only and the submission is flagged for the
+judge. Students are also told whether an AI or the rule-based checker wrote their feedback.
+
 Compare all versions of the AI judge prompt on sample solutions with
 `docker compose exec worker python -m app.tools.evaluate_prompts`.
 
