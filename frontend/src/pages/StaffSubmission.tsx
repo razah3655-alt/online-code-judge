@@ -9,15 +9,24 @@ const ASSESSMENT: Record<string, [string, string]> = {
   likely_incorrect: ["Likely incorrect", "bad"],
 };
 
+// Who answered. The mock follows fixed rules and is not an AI, so it must never look like one.
+const SOURCE: Record<string, [string, string]> = {
+  model: ["Real AI model", "good"], mock: ["Rule-based mock, not AI", "warn"],
+  mock_fallback: ["Rule-based fallback, not AI, not counted", "warn"],
+};
+
 function AiJudge({ ai }: { ai: any }) {
   if (!ai || ai.status === "off") return <p className="muted">The AI judge is switched off for this submission.</p>;
   if (ai.status === "pending") return <p role="status"><Badge tone="info">pending</Badge> The AI judge has not answered yet.</p>;
-  if (ai.status === "unavailable") return <Notice kind="warn">The AI judge was unavailable. The score uses the test cases only.</Notice>;
+  const unavailable = <Notice kind="warn">The AI judge was unavailable. The score uses the test cases only.</Notice>;
+  if (ai.status === "unavailable" && !ai.result) return unavailable;
   const answer = ai.result;
   const [label, tone] = ASSESSMENT[answer.assessment];
+  const [sourceLabel, sourceTone] = SOURCE[ai.source] ?? ["Unknown source", "warn"];
   return (
     <>
-      <p><Badge tone={tone}>{label}</Badge> <strong>{answer.score} of 100</strong>{" "}
+      {ai.status === "unavailable" && unavailable}
+      <p><Badge tone={sourceTone}>{sourceLabel}</Badge> <Badge tone={tone}>{label}</Badge> <strong>{answer.score} of 100</strong>{" "}
         <span className="muted">confidence {Math.round(answer.confidence * 100)}%</span></p>
       <p>{answer.reasoning}</p>
       {answer.issues.length > 0 && (

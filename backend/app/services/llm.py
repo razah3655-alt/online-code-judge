@@ -1,4 +1,5 @@
 """One adapter for every OpenAI-compatible chat completions endpoint, plus the mock for demos and tests."""
+import logging
 import re
 from pathlib import Path
 
@@ -8,6 +9,9 @@ from app.config import get_settings
 from app.services import mock_llm
 
 transport: httpx.BaseTransport | None = None  # tests put a fake network here
+log = logging.getLogger("llm")
+
+MODEL, MOCK = "model", "mock"  # who answers: a real model, or the rule-based mock (no AI)
 
 
 class LLMError(Exception):
@@ -25,14 +29,34 @@ def render(folder: str, version: str, values: dict[str, str]) -> tuple[str, str]
     return fill(system), fill(user)
 
 
-def model_name() -> str:
+def source() -> str:
+    """A real model needs LLM_PROVIDER=openai, a model name and a key. Without them the mock answers.
+
+    A local server that needs no key (for example Ollama) works with any key, such as LLM_API_KEY=none.
+    """
     settings = get_settings()
-    return mock_llm.NAME if settings.llm_provider == "mock" else settings.llm_model
+    if settings.llm_provider == "openai" and settings.llm_model and settings.llm_api_key:
+        return MODEL
+    return MOCK
+
+
+def describe() -> str:
+    """For the logs. Never contains the key."""
+    settings = get_settings()
+    if source() == MODEL:
+        return f"real model {settings.llm_model} at {settings.llm_base_url}"
+    if settings.llm_provider == "openai":
+        return f"{mock_llm.NAME}, because LLM_PROVIDER=openai but LLM_MODEL or LLM_API_KEY is empty"
+    return mock_llm.NAME
+
+
+def model_name() -> str:
+    return get_settings().llm_model if source() == MODEL else mock_llm.NAME
 
 
 def complete(system: str, user: str) -> str:
     settings = get_settings()
-    if settings.llm_provider == "mock":
+    if source() == MOCK:
         return mock_llm.complete(system, user)
     headers = {"Authorization": f"Bearer {settings.llm_api_key}"} if settings.llm_api_key else {}
     body = {

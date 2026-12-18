@@ -91,7 +91,9 @@ export function StudentSubmission() {
                   {data.ai_feedback.issues.length > 0 && <ul>{data.ai_feedback.issues.map((i: string) => <li key={i}>{i}</li>)}</ul>}
                   <p className="muted">Time {data.ai_feedback.time_complexity}, space {data.ai_feedback.space_complexity}.{" "}
                     {data.ai_feedback.quality_notes}</p>
-                  <small>An AI wrote these comments and it can be wrong. Your teacher has the final say.</small>
+                  <small>{data.ai_feedback.by_real_ai
+                    ? "An AI wrote these comments and it can be wrong. Your teacher has the final say."
+                    : "A rule-based checker wrote these comments, not an AI. It can be wrong. Your teacher has the final say."}</small>
                 </>
               )}
             </section>

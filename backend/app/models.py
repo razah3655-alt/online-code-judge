@@ -275,6 +275,9 @@ class AiReview(Base):
         ForeignKey("submissions.id", ondelete="CASCADE"), primary_key=True
     )
     status: Mapped[str] = mapped_column(String(15), default="pending")  # pending, done, unavailable, off
+    # Who answered: "model" (a real AI), "mock" (rule-based, no AI), or "mock_fallback" (the real model failed, the
+    # mock's answer is shown to the judge but does not count). Empty while pending or off.
+    source: Mapped[str] = mapped_column(String(15), default="")
     result: Mapped[Any] = mapped_column(JSON, default=None, nullable=True)
     model: Mapped[str] = mapped_column(String(100), default="")
     prompt_version: Mapped[str] = mapped_column(String(20), default="")

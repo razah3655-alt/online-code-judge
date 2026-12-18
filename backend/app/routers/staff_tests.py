@@ -331,7 +331,7 @@ def read_submission(db: Db, user: CurrentUser, submission_id: int) -> dict:
         "override_score": submission.override_score, "feedback": submission.feedback,
         "flag_reasons": submission.flag_reasons, "reviewed": submission.reviewed,
         "ai_weight": submission.problem.ai_weight,
-        "ai": {"status": review.status, "result": review.result, "model": review.model,
+        "ai": {"status": review.status, "source": review.source, "result": review.result, "model": review.model,
                "prompt_version": review.prompt_version, "raw_response": review.raw_response,
                "error": review.error} if review else None,
     }
