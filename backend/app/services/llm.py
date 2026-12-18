@@ -70,6 +70,9 @@ def complete(system: str, user: str) -> str:
         raise LLMError("the AI service took too long") from None
     except httpx.HTTPError:
         raise LLMError("the AI service cannot be reached") from None
+    if response.status_code != 200:
+        # Only the number. The body is left out, because a provider can quote the key, the prompt or the code in it.
+        log.warning("the AI service answered with HTTP status %s", response.status_code)
     if response.status_code == 429:
         raise LLMError("the AI service is rate limited")
     if response.status_code != 200:

@@ -276,3 +276,16 @@ def test_students_are_told_when_no_ai_wrote_the_feedback(db, setup):
     submission.enrolment.test.results_released_at = now()
     db.commit()
     assert student_view.submission(submission)["ai_feedback"]["by_real_ai"] is False
+
+
+@pytest.mark.parametrize("status", [401, 403, 429, 500])
+def test_log_shows_the_http_status_but_no_secret_prompt_or_code(provider, monkeypatch, caplog, status):
+    secrets = ["secret-key-123", "system-prompt-text", "student-code-text"]
+    monkeypatch.setattr(get_settings(), "llm_api_key", secrets[0])
+    # The worst case: the provider repeats everything it received.
+    monkeypatch.setattr(llm, "transport", httpx.MockTransport(
+        lambda request: httpx.Response(status, text=request.headers["authorization"] + request.content.decode())))
+    with caplog.at_level("DEBUG"), pytest.raises(llm.LLMError):
+        llm.complete(secrets[1], secrets[2])
+    assert f"HTTP status {status}" in caplog.text
+    assert not [secret for secret in secrets if secret in caplog.text]
