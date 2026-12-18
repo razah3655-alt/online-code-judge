@@ -1,139 +1,9 @@
- Container pblaudit-redis-1 Running 
- Container pblaudit-web-1 Running 
- Container pblaudit-mailpit-1 Running 
- Container pblaudit-runner-1 Running 
- Container pblaudit-db-1 Running 
- Container pblaudit-worker-1 Running 
- Container pblaudit-sandbox-cpp-1 Starting 
- Container pblaudit-sandbox-java-1 Starting 
- Container pblaudit-sandbox-python-1 Starting 
- Container pblaudit-db-1 Waiting 
- Container pblaudit-sandbox-cpp-1 Started 
- Container pblaudit-sandbox-java-1 Started 
- Container pblaudit-sandbox-python-1 Started 
- Container pblaudit-sandbox-java-1 Waiting 
- Container pblaudit-sandbox-python-1 Waiting 
- Container pblaudit-sandbox-cpp-1 Waiting 
- Container pblaudit-db-1 Healthy 
- Container pblaudit-migrate-1 Starting 
- Container pblaudit-migrate-1 Started 
- Container pblaudit-migrate-1 Waiting 
- Container pblaudit-redis-1 Waiting 
- Container pblaudit-sandbox-java-1 Exited 
- Container pblaudit-sandbox-python-1 Exited 
- Container pblaudit-sandbox-cpp-1 Exited 
- Container pblaudit-runner-1 Waiting 
- Container pblaudit-migrate-1 Waiting 
- Container pblaudit-redis-1 Waiting 
- Container pblaudit-redis-1 Healthy 
- Container pblaudit-redis-1 Healthy 
- Container pblaudit-runner-1 Healthy 
- Container pblaudit-migrate-1 Exited 
- Container pblaudit-migrate-1 Exited 
- Image pblaudit-tests Building 
-#1 [internal] load local bake definitions
-#1 reading from stdin 4.43kB done
-#1 DONE 0.0s
-
-#2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 1.58kB done
-#2 DONE 0.0s
-
-#3 [internal] load metadata for docker.io/library/node:22-alpine
-#3 DONE 0.0s
-
-#4 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
-#4 DONE 0.4s
-
-#5 [internal] load .dockerignore
-#5 transferring context: 129B done
-#5 DONE 0.0s
-
-#6 [frontend 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
-#6 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.0s done
-#6 DONE 0.0s
-
-#7 [packages 1/5] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
-#7 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
-#7 DONE 0.0s
-
-#8 [internal] load build context
-#8 transferring context: 516.48kB 0.0s done
-#8 DONE 0.0s
-
-#9 [packages 3/5] WORKDIR /srv/backend
-#9 CACHED
-
-#10 [packages 5/5] RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt
-#10 CACHED
-
-#11 [test-packages 2/3] RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements-dev.txt
-#11 CACHED
-
-#12 [packages 2/5] RUN useradd --uid 1000 --create-home judge
-#12 CACHED
-
-#13 [packages 4/5] COPY backend/requirements.txt ./
-#13 CACHED
-
-#14 [test-packages 1/3] COPY backend/requirements-dev.txt ./
-#14 CACHED
-
-#15 [test-packages 3/3] RUN playwright install --with-deps --only-shell chromium
-#15 CACHED
-
-#16 [frontend 2/6] WORKDIR /build
-#16 CACHED
-
-#17 [frontend 5/6] COPY frontend/ ./
-#17 CACHED
-
-#18 [frontend 4/6] RUN npm ci --no-audit --no-fund
-#18 CACHED
-
-#19 [frontend 3/6] COPY frontend/package.json frontend/package-lock.json ./
-#19 CACHED
-
-#20 [frontend 6/6] RUN npm run build
-#20 CACHED
-
-#21 [tests 1/3] COPY backend/ ./
-#21 DONE 0.0s
-
-#22 [tests 2/3] COPY prompts/ /srv/prompts/
-#22 DONE 0.0s
-
-#23 [tests 3/3] COPY --from=frontend /build/dist /srv/frontend/
-#23 DONE 0.0s
-
-#24 exporting to image
-#24 exporting layers
-#24 exporting layers 0.2s done
-#24 exporting manifest sha256:6d507898602b2c8317036e35214e4a0d89aad37ce0a6d449717364f7d118b55a 0.0s done
-#24 exporting config sha256:3471a54c754d4ae48922d41ec78d87671a923c24cdb465346459f4e3ce4ed9e7 0.0s done
-#24 exporting attestation manifest sha256:9916c60b9381efd27dfc1c45b9ceed6c2383137435df356dd50db1a02f525202 0.0s done
-#24 exporting manifest list sha256:0dec0be6a22aaabd1fcc64a17093c79cb8a1e2a78e2dd407a7fd3313b4a60794 0.0s done
-#24 naming to docker.io/library/pblaudit-tests:latest done
-#24 unpacking to docker.io/library/pblaudit-tests:latest 0.1s done
-#24 DONE 0.5s
-
-#25 resolving provenance for metadata file
-#25 DONE 0.0s
- Image pblaudit-tests Built 
- Container pblaudit-web-1 Waiting 
- Container pblaudit-worker-1 Waiting 
- Container pblaudit-mailpit-1 Waiting 
- Container pblaudit-web-1 Healthy 
- Container pblaudit-mailpit-1 Healthy 
- Container pblaudit-worker-1 Healthy 
- Container pblaudit-tests-run-4d5eb5e645c0 Creating 
- Container pblaudit-tests-run-4d5eb5e645c0 Created 
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python
 rootdir: /srv/backend
 configfile: pytest.ini
 plugins: anyio-4.16.0
-collecting ... collected 296 items
+collecting ... collected 300 items
 
 tests/test_accounts.py::test_passwords_are_hashed_with_argon2 PASSED     [  0%]
 tests/test_accounts.py::test_register_verify_login PASSED                [  0%]
@@ -207,227 +77,231 @@ tests/test_ai.py::test_without_key_or_model_the_mock_answers_and_says_so[llm_api
 tests/test_ai.py::test_without_key_or_model_the_mock_answers_and_says_so[llm_model] PASSED [ 23%]
 tests/test_ai.py::test_failed_model_falls_back_to_a_labelled_mock_that_does_not_count PASSED [ 23%]
 tests/test_ai.py::test_students_are_told_when_no_ai_wrote_the_feedback PASSED [ 24%]
-tests/test_compare.py::test_modes[exact-1 2\n-1 2\n-True] PASSED         [ 24%]
-tests/test_compare.py::test_modes[exact-1 2\n-1 2-False] PASSED          [ 25%]
-tests/test_compare.py::test_modes[trailing-1 2\n3\n-1 2  \n3\n\n\n-True] PASSED [ 25%]
-tests/test_compare.py::test_modes[trailing-1 2\n-1 2\r\n-True] PASSED    [ 25%]
-tests/test_compare.py::test_modes[trailing-1 2\n-1  2\n-False] PASSED    [ 26%]
-tests/test_compare.py::test_modes[trailing-1\n2\n-1\n\n2\n-False] PASSED [ 26%]
-tests/test_compare.py::test_modes[trailing-a\n- a\n-False] PASSED        [ 26%]
-tests/test_compare.py::test_modes[trailing-a\n-A\n-False] PASSED         [ 27%]
-tests/test_compare.py::test_modes[trailing--\n-True] PASSED              [ 27%]
-tests/test_compare.py::test_modes[token-1 2\n3\n-1\n2   3-True] PASSED   [ 27%]
-tests/test_compare.py::test_modes[token-1 2 3-1 2-False] PASSED          [ 28%]
-tests/test_compare.py::test_modes[token-1.0-1-False] PASSED              [ 28%]
-tests/test_compare.py::test_modes[float-0.333333333-0.3333333-True] PASSED [ 28%]
-tests/test_compare.py::test_modes[float-1000000000-1000000001-True] PASSED [ 29%]
-tests/test_compare.py::test_modes[float-1.0-1.1-False] PASSED            [ 29%]
-tests/test_compare.py::test_modes[float-yes 2-yes 2.0000001-True] PASSED [ 29%]
-tests/test_compare.py::test_modes[float-yes 2-no 2-False] PASSED         [ 30%]
-tests/test_compare.py::test_modes[float-1 2-1-False] PASSED              [ 30%]
-tests/test_compare.py::test_modes[float-1.0-nan-False] PASSED            [ 30%]
-tests/test_compare.py::test_modes[float-1.0-inf-False] PASSED            [ 31%]
-tests/test_compare.py::test_modes[float-10-1_0-False] PASSED             [ 31%]
-tests/test_compare.py::test_unknown_mode_is_an_error PASSED              [ 31%]
-tests/test_engine.py::test_every_verdict_in_every_language[Accepted-python] PASSED [ 32%]
-tests/test_engine.py::test_every_verdict_in_every_language[Accepted-cpp] PASSED [ 32%]
-tests/test_engine.py::test_every_verdict_in_every_language[Accepted-java] PASSED [ 32%]
-tests/test_engine.py::test_every_verdict_in_every_language[Wrong Answer-python] PASSED [ 33%]
-tests/test_engine.py::test_every_verdict_in_every_language[Wrong Answer-cpp] PASSED [ 33%]
-tests/test_engine.py::test_every_verdict_in_every_language[Wrong Answer-java] PASSED [ 33%]
-tests/test_engine.py::test_every_verdict_in_every_language[Compilation Error-python] PASSED [ 34%]
-tests/test_engine.py::test_every_verdict_in_every_language[Compilation Error-cpp] PASSED [ 34%]
-tests/test_engine.py::test_every_verdict_in_every_language[Compilation Error-java] PASSED [ 34%]
-tests/test_engine.py::test_every_verdict_in_every_language[Runtime Error-python] PASSED [ 35%]
-tests/test_engine.py::test_every_verdict_in_every_language[Runtime Error-cpp] PASSED [ 35%]
-tests/test_engine.py::test_every_verdict_in_every_language[Runtime Error-java] PASSED [ 35%]
-tests/test_engine.py::test_every_verdict_in_every_language[Time Limit Exceeded-python] PASSED [ 36%]
-tests/test_engine.py::test_every_verdict_in_every_language[Time Limit Exceeded-cpp] PASSED [ 36%]
-tests/test_engine.py::test_every_verdict_in_every_language[Time Limit Exceeded-java] PASSED [ 36%]
-tests/test_engine.py::test_every_verdict_in_every_language[Memory Limit Exceeded-python] PASSED [ 37%]
-tests/test_engine.py::test_every_verdict_in_every_language[Memory Limit Exceeded-cpp] PASSED [ 37%]
-tests/test_engine.py::test_every_verdict_in_every_language[Memory Limit Exceeded-java] PASSED [ 37%]
-tests/test_engine.py::test_every_verdict_in_every_language[Output Limit Exceeded-python] PASSED [ 38%]
-tests/test_engine.py::test_every_verdict_in_every_language[Output Limit Exceeded-cpp] PASSED [ 38%]
-tests/test_engine.py::test_every_verdict_in_every_language[Output Limit Exceeded-java] PASSED [ 38%]
-tests/test_engine.py::test_internal_error_is_retried_and_never_blames_the_student PASSED [ 39%]
-tests/test_engine.py::test_partial_score_and_run_all_cases PASSED        [ 39%]
-tests/test_engine.py::test_stop_on_first_failure PASSED                  [ 39%]
-tests/test_engine.py::test_large_input_and_unread_input PASSED           [ 40%]
-tests/test_engine.py::test_program_may_ignore_its_input PASSED           [ 40%]
-tests/test_engine.py::test_job_delivered_twice_is_judged_once PASSED     [ 40%]
-tests/test_hidden_leak.py::test_hidden_cases_never_reach_a_student[False] PASSED [ 41%]
-tests/test_hidden_leak.py::test_hidden_cases_never_reach_a_student[True] PASSED [ 41%]
-tests/test_hidden_leak.py::test_error_page_and_log_do_not_repeat_the_data PASSED [ 41%]
-tests/test_hidden_leak.py::test_case_turned_hidden_later_disappears PASSED [ 42%]
-tests/test_journey.py::test_complete_journey PASSED                      [ 42%]
-tests/test_journey.py::test_running_stack_is_healthy PASSED              [ 42%]
-tests/test_malicious.py::test_infinite_loop_is_stopped PASSED            [ 43%]
-tests/test_malicious.py::test_sleeping_does_not_avoid_the_time_limit PASSED [ 43%]
-tests/test_malicious.py::test_cpu_time_limit_is_set_by_the_kernel[python] PASSED [ 43%]
-tests/test_malicious.py::test_cpu_time_limit_is_set_by_the_kernel[cpp] PASSED [ 44%]
-tests/test_malicious.py::test_cpu_time_limit_is_set_by_the_kernel[java] PASSED [ 44%]
-tests/test_malicious.py::test_busy_loop_gets_time_limit_exceeded[python] PASSED [ 44%]
-tests/test_malicious.py::test_busy_loop_gets_time_limit_exceeded[cpp] PASSED [ 45%]
-tests/test_malicious.py::test_busy_loop_gets_time_limit_exceeded[java] PASSED [ 45%]
-tests/test_malicious.py::test_sleeping_program_is_stopped_by_the_wall_time_limit[python] PASSED [ 45%]
-tests/test_malicious.py::test_sleeping_program_is_stopped_by_the_wall_time_limit[cpp] PASSED [ 46%]
-tests/test_malicious.py::test_sleeping_program_is_stopped_by_the_wall_time_limit[java] PASSED [ 46%]
-tests/test_malicious.py::test_fork_bomb_is_contained_and_others_still_work[python-import os\nwhile True:\n    os.fork()] PASSED [ 46%]
-tests/test_malicious.py::test_fork_bomb_is_contained_and_others_still_work[cpp-#include <unistd.h>\nint main(){ while(true) fork(); }] PASSED [ 47%]
-tests/test_malicious.py::test_fork_bomb_that_also_fills_the_memory_is_never_a_platform_fault[python-import os\nwhile True:\n    os.fork()] PASSED [ 47%]
-tests/test_malicious.py::test_fork_bomb_that_also_fills_the_memory_is_never_a_platform_fault[cpp-#include <unistd.h>\nint main(){ while(true) fork(); }] PASSED [ 47%]
-tests/test_malicious.py::test_process_left_behind_cannot_hide_the_report PASSED [ 48%]
-tests/test_malicious.py::test_memory_bomb PASSED                         [ 48%]
-tests/test_malicious.py::test_memory_bomb_in_a_child_process PASSED      [ 48%]
-tests/test_malicious.py::test_huge_output_is_cut_while_streaming PASSED  [ 49%]
-tests/test_malicious.py::test_huge_error_output_is_cut_too PASSED        [ 49%]
+tests/test_ai.py::test_log_shows_the_http_status_but_no_secret_prompt_or_code[401] PASSED [ 24%]
+tests/test_ai.py::test_log_shows_the_http_status_but_no_secret_prompt_or_code[403] PASSED [ 24%]
+tests/test_ai.py::test_log_shows_the_http_status_but_no_secret_prompt_or_code[429] PASSED [ 25%]
+tests/test_ai.py::test_log_shows_the_http_status_but_no_secret_prompt_or_code[500] PASSED [ 25%]
+tests/test_compare.py::test_modes[exact-1 2\n-1 2\n-True] PASSED         [ 25%]
+tests/test_compare.py::test_modes[exact-1 2\n-1 2-False] PASSED          [ 26%]
+tests/test_compare.py::test_modes[trailing-1 2\n3\n-1 2  \n3\n\n\n-True] PASSED [ 26%]
+tests/test_compare.py::test_modes[trailing-1 2\n-1 2\r\n-True] PASSED    [ 26%]
+tests/test_compare.py::test_modes[trailing-1 2\n-1  2\n-False] PASSED    [ 27%]
+tests/test_compare.py::test_modes[trailing-1\n2\n-1\n\n2\n-False] PASSED [ 27%]
+tests/test_compare.py::test_modes[trailing-a\n- a\n-False] PASSED        [ 27%]
+tests/test_compare.py::test_modes[trailing-a\n-A\n-False] PASSED         [ 28%]
+tests/test_compare.py::test_modes[trailing--\n-True] PASSED              [ 28%]
+tests/test_compare.py::test_modes[token-1 2\n3\n-1\n2   3-True] PASSED   [ 28%]
+tests/test_compare.py::test_modes[token-1 2 3-1 2-False] PASSED          [ 29%]
+tests/test_compare.py::test_modes[token-1.0-1-False] PASSED              [ 29%]
+tests/test_compare.py::test_modes[float-0.333333333-0.3333333-True] PASSED [ 29%]
+tests/test_compare.py::test_modes[float-1000000000-1000000001-True] PASSED [ 30%]
+tests/test_compare.py::test_modes[float-1.0-1.1-False] PASSED            [ 30%]
+tests/test_compare.py::test_modes[float-yes 2-yes 2.0000001-True] PASSED [ 30%]
+tests/test_compare.py::test_modes[float-yes 2-no 2-False] PASSED         [ 31%]
+tests/test_compare.py::test_modes[float-1 2-1-False] PASSED              [ 31%]
+tests/test_compare.py::test_modes[float-1.0-nan-False] PASSED            [ 31%]
+tests/test_compare.py::test_modes[float-1.0-inf-False] PASSED            [ 32%]
+tests/test_compare.py::test_modes[float-10-1_0-False] PASSED             [ 32%]
+tests/test_compare.py::test_unknown_mode_is_an_error PASSED              [ 32%]
+tests/test_engine.py::test_every_verdict_in_every_language[Accepted-python] PASSED [ 33%]
+tests/test_engine.py::test_every_verdict_in_every_language[Accepted-cpp] PASSED [ 33%]
+tests/test_engine.py::test_every_verdict_in_every_language[Accepted-java] PASSED [ 33%]
+tests/test_engine.py::test_every_verdict_in_every_language[Wrong Answer-python] PASSED [ 34%]
+tests/test_engine.py::test_every_verdict_in_every_language[Wrong Answer-cpp] PASSED [ 34%]
+tests/test_engine.py::test_every_verdict_in_every_language[Wrong Answer-java] PASSED [ 34%]
+tests/test_engine.py::test_every_verdict_in_every_language[Compilation Error-python] PASSED [ 35%]
+tests/test_engine.py::test_every_verdict_in_every_language[Compilation Error-cpp] PASSED [ 35%]
+tests/test_engine.py::test_every_verdict_in_every_language[Compilation Error-java] PASSED [ 35%]
+tests/test_engine.py::test_every_verdict_in_every_language[Runtime Error-python] PASSED [ 36%]
+tests/test_engine.py::test_every_verdict_in_every_language[Runtime Error-cpp] PASSED [ 36%]
+tests/test_engine.py::test_every_verdict_in_every_language[Runtime Error-java] PASSED [ 36%]
+tests/test_engine.py::test_every_verdict_in_every_language[Time Limit Exceeded-python] PASSED [ 37%]
+tests/test_engine.py::test_every_verdict_in_every_language[Time Limit Exceeded-cpp] PASSED [ 37%]
+tests/test_engine.py::test_every_verdict_in_every_language[Time Limit Exceeded-java] PASSED [ 37%]
+tests/test_engine.py::test_every_verdict_in_every_language[Memory Limit Exceeded-python] PASSED [ 38%]
+tests/test_engine.py::test_every_verdict_in_every_language[Memory Limit Exceeded-cpp] PASSED [ 38%]
+tests/test_engine.py::test_every_verdict_in_every_language[Memory Limit Exceeded-java] PASSED [ 38%]
+tests/test_engine.py::test_every_verdict_in_every_language[Output Limit Exceeded-python] PASSED [ 39%]
+tests/test_engine.py::test_every_verdict_in_every_language[Output Limit Exceeded-cpp] PASSED [ 39%]
+tests/test_engine.py::test_every_verdict_in_every_language[Output Limit Exceeded-java] PASSED [ 39%]
+tests/test_engine.py::test_internal_error_is_retried_and_never_blames_the_student PASSED [ 40%]
+tests/test_engine.py::test_partial_score_and_run_all_cases PASSED        [ 40%]
+tests/test_engine.py::test_stop_on_first_failure PASSED                  [ 40%]
+tests/test_engine.py::test_large_input_and_unread_input PASSED           [ 41%]
+tests/test_engine.py::test_program_may_ignore_its_input PASSED           [ 41%]
+tests/test_engine.py::test_job_delivered_twice_is_judged_once PASSED     [ 41%]
+tests/test_hidden_leak.py::test_hidden_cases_never_reach_a_student[False] PASSED [ 42%]
+tests/test_hidden_leak.py::test_hidden_cases_never_reach_a_student[True] PASSED [ 42%]
+tests/test_hidden_leak.py::test_error_page_and_log_do_not_repeat_the_data PASSED [ 42%]
+tests/test_hidden_leak.py::test_case_turned_hidden_later_disappears PASSED [ 43%]
+tests/test_journey.py::test_complete_journey PASSED                      [ 43%]
+tests/test_journey.py::test_running_stack_is_healthy PASSED              [ 43%]
+tests/test_malicious.py::test_infinite_loop_is_stopped PASSED            [ 44%]
+tests/test_malicious.py::test_sleeping_does_not_avoid_the_time_limit PASSED [ 44%]
+tests/test_malicious.py::test_cpu_time_limit_is_set_by_the_kernel[python] PASSED [ 44%]
+tests/test_malicious.py::test_cpu_time_limit_is_set_by_the_kernel[cpp] PASSED [ 45%]
+tests/test_malicious.py::test_cpu_time_limit_is_set_by_the_kernel[java] PASSED [ 45%]
+tests/test_malicious.py::test_busy_loop_gets_time_limit_exceeded[python] PASSED [ 45%]
+tests/test_malicious.py::test_busy_loop_gets_time_limit_exceeded[cpp] PASSED [ 46%]
+tests/test_malicious.py::test_busy_loop_gets_time_limit_exceeded[java] PASSED [ 46%]
+tests/test_malicious.py::test_sleeping_program_is_stopped_by_the_wall_time_limit[python] PASSED [ 46%]
+tests/test_malicious.py::test_sleeping_program_is_stopped_by_the_wall_time_limit[cpp] PASSED [ 47%]
+tests/test_malicious.py::test_sleeping_program_is_stopped_by_the_wall_time_limit[java] PASSED [ 47%]
+tests/test_malicious.py::test_fork_bomb_is_contained_and_others_still_work[python-import os\nwhile True:\n    os.fork()] PASSED [ 47%]
+tests/test_malicious.py::test_fork_bomb_is_contained_and_others_still_work[cpp-#include <unistd.h>\nint main(){ while(true) fork(); }] PASSED [ 48%]
+tests/test_malicious.py::test_fork_bomb_that_also_fills_the_memory_is_never_a_platform_fault[python-import os\nwhile True:\n    os.fork()] PASSED [ 48%]
+tests/test_malicious.py::test_fork_bomb_that_also_fills_the_memory_is_never_a_platform_fault[cpp-#include <unistd.h>\nint main(){ while(true) fork(); }] PASSED [ 48%]
+tests/test_malicious.py::test_process_left_behind_cannot_hide_the_report PASSED [ 49%]
+tests/test_malicious.py::test_memory_bomb PASSED                         [ 49%]
+tests/test_malicious.py::test_memory_bomb_in_a_child_process PASSED      [ 49%]
+tests/test_malicious.py::test_huge_output_is_cut_while_streaming PASSED  [ 50%]
+tests/test_malicious.py::test_huge_error_output_is_cut_too PASSED        [ 50%]
 tests/test_malicious.py::test_host_files_and_secrets_are_not_there PASSED [ 50%]
-tests/test_malicious.py::test_root_only_file_cannot_be_read PASSED       [ 50%]
-tests/test_malicious.py::test_no_network[import urllib.request; urllib.request.urlopen('http://1.1.1.1', timeout=1)] PASSED [ 50%]
+tests/test_malicious.py::test_root_only_file_cannot_be_read PASSED       [ 51%]
+tests/test_malicious.py::test_no_network[import urllib.request; urllib.request.urlopen('http://1.1.1.1', timeout=1)] PASSED [ 51%]
 tests/test_malicious.py::test_no_network[import socket; socket.create_connection(('db', 5432), 1)] PASSED [ 51%]
-tests/test_malicious.py::test_no_network[import socket; socket.create_connection(('runner', 9000), 1)] PASSED [ 51%]
-tests/test_malicious.py::test_no_network[import socket; socket.create_connection(('host.docker.internal', 80), 1)] PASSED [ 51%]
+tests/test_malicious.py::test_no_network[import socket; socket.create_connection(('runner', 9000), 1)] PASSED [ 52%]
+tests/test_malicious.py::test_no_network[import socket; socket.create_connection(('host.docker.internal', 80), 1)] PASSED [ 52%]
 tests/test_malicious.py::test_only_the_loopback_interface_exists PASSED  [ 52%]
-tests/test_malicious.py::test_filesystem_is_read_only[/work/x] PASSED    [ 52%]
-tests/test_malicious.py::test_filesystem_is_read_only[/x] PASSED         [ 52%]
+tests/test_malicious.py::test_filesystem_is_read_only[/work/x] PASSED    [ 53%]
+tests/test_malicious.py::test_filesystem_is_read_only[/x] PASSED         [ 53%]
 tests/test_malicious.py::test_filesystem_is_read_only[/etc/x] PASSED     [ 53%]
-tests/test_malicious.py::test_filesystem_is_read_only[/usr/bin/x] PASSED [ 53%]
-tests/test_malicious.py::test_filesystem_is_read_only[/dev/shm/x] PASSED [ 53%]
+tests/test_malicious.py::test_filesystem_is_read_only[/usr/bin/x] PASSED [ 54%]
+tests/test_malicious.py::test_filesystem_is_read_only[/dev/shm/x] PASSED [ 54%]
 tests/test_malicious.py::test_disk_cannot_be_filled PASSED               [ 54%]
-tests/test_malicious.py::test_sandbox_has_no_privileges PASSED           [ 54%]
-tests/test_malicious.py::test_program_cannot_stop_the_launcher PASSED    [ 54%]
+tests/test_malicious.py::test_sandbox_has_no_privileges PASSED           [ 55%]
+tests/test_malicious.py::test_program_cannot_stop_the_launcher PASSED    [ 55%]
 tests/test_malicious.py::test_fake_report_line_is_ignored PASSED         [ 55%]
-tests/test_malicious.py::test_compiler_bomb_is_stopped PASSED            [ 55%]
-tests/test_malicious.py::test_one_student_cannot_see_the_files_of_another PASSED [ 55%]
+tests/test_malicious.py::test_compiler_bomb_is_stopped PASSED            [ 56%]
+tests/test_malicious.py::test_one_student_cannot_see_the_files_of_another PASSED [ 56%]
 tests/test_malicious.py::test_runner_refuses_callers_without_the_token PASSED [ 56%]
-tests/test_permissions.py::test_every_route_is_public_or_has_a_role PASSED [ 56%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/admin/status] PASSED [ 56%]
+tests/test_permissions.py::test_every_route_is_public_or_has_a_role PASSED [ 57%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/admin/status] PASSED [ 57%]
 tests/test_permissions.py::test_anonymous_is_refused[GET-/api/admin/users] PASSED [ 57%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/admin/users] PASSED [ 57%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/admin/users/import] PASSED [ 57%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/admin/users] PASSED [ 58%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/admin/users/import] PASSED [ 58%]
 tests/test_permissions.py::test_anonymous_is_refused[PATCH-/api/admin/users/{user_id}] PASSED [ 58%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/admin/users/{user_id}/invite] PASSED [ 58%]
-tests/test_permissions.py::test_anonymous_is_refused[DELETE-/api/admin/users/{user_id}] PASSED [ 58%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/admin/users/{user_id}/invite] PASSED [ 59%]
+tests/test_permissions.py::test_anonymous_is_refused[DELETE-/api/admin/users/{user_id}] PASSED [ 59%]
 tests/test_permissions.py::test_anonymous_is_refused[GET-/api/admin/settings] PASSED [ 59%]
-tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/admin/settings] PASSED [ 59%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/admin/audit] PASSED [ 59%]
+tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/admin/settings] PASSED [ 60%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/admin/audit] PASSED [ 60%]
 tests/test_permissions.py::test_anonymous_is_refused[GET-/api/admin/emails] PASSED [ 60%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/problems] PASSED [ 60%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/problems/languages] PASSED [ 60%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/problems] PASSED [ 61%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/problems/languages] PASSED [ 61%]
 tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems] PASSED [ 61%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/problems/{problem_id}] PASSED [ 61%]
-tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/staff/problems/{problem_id}] PASSED [ 61%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/problems/{problem_id}] PASSED [ 62%]
+tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/staff/problems/{problem_id}] PASSED [ 62%]
 tests/test_permissions.py::test_anonymous_is_refused[DELETE-/api/staff/problems/{problem_id}] PASSED [ 62%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/cases] PASSED [ 62%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/cases/import] PASSED [ 62%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/cases] PASSED [ 63%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/cases/import] PASSED [ 63%]
 tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/staff/problems/{problem_id}/cases/{case_id}] PASSED [ 63%]
-tests/test_permissions.py::test_anonymous_is_refused[DELETE-/api/staff/problems/{problem_id}/cases/{case_id}] PASSED [ 63%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/check] PASSED [ 63%]
+tests/test_permissions.py::test_anonymous_is_refused[DELETE-/api/staff/problems/{problem_id}/cases/{case_id}] PASSED [ 64%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/check] PASSED [ 64%]
 tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/publish] PASSED [ 64%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/archive] PASSED [ 64%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/rejudge] PASSED [ 64%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/archive] PASSED [ 65%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/rejudge] PASSED [ 65%]
 tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/proposals] PASSED [ 65%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/proposals/{proposal_id}/approve] PASSED [ 65%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/proposals/{proposal_id}/reject] PASSED [ 65%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/proposals/{proposal_id}/approve] PASSED [ 66%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/problems/{problem_id}/proposals/{proposal_id}/reject] PASSED [ 66%]
 tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/tests] PASSED [ 66%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/tests] PASSED [ 66%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/tests/{test_id}] PASSED [ 66%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/tests] PASSED [ 67%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/tests/{test_id}] PASSED [ 67%]
 tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/staff/tests/{test_id}] PASSED [ 67%]
-tests/test_permissions.py::test_anonymous_is_refused[DELETE-/api/staff/tests/{test_id}] PASSED [ 67%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/students] PASSED [ 67%]
+tests/test_permissions.py::test_anonymous_is_refused[DELETE-/api/staff/tests/{test_id}] PASSED [ 68%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/students] PASSED [ 68%]
 tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/tests/{test_id}/students] PASSED [ 68%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/tests/{test_id}/close] PASSED [ 68%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/tests/{test_id}/release] PASSED [ 68%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/tests/{test_id}/close] PASSED [ 69%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/tests/{test_id}/release] PASSED [ 69%]
 tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/tests/{test_id}/results] PASSED [ 69%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/tests/{test_id}/results.csv] PASSED [ 69%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/tests/{test_id}/drafts/{enrolment_id}] PASSED [ 69%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/tests/{test_id}/results.csv] PASSED [ 70%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/tests/{test_id}/drafts/{enrolment_id}] PASSED [ 70%]
 tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/submissions] PASSED [ 70%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/submissions/{submission_id}] PASSED [ 70%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/submissions/{submission_id}/rejudge] PASSED [ 70%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/staff/submissions/{submission_id}] PASSED [ 71%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/staff/submissions/{submission_id}/rejudge] PASSED [ 71%]
 tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/staff/submissions/{submission_id}/review] PASSED [ 71%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/tests] PASSED [ 71%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/student/join] PASSED [ 71%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/tests] PASSED [ 72%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/student/join] PASSED [ 72%]
 tests/test_permissions.py::test_anonymous_is_refused[POST-/api/student/tests/{test_id}/start] PASSED [ 72%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/tests/{test_id}] PASSED [ 72%]
-tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/student/tests/{test_id}/problems/{problem_id}/draft] PASSED [ 72%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/tests/{test_id}] PASSED [ 73%]
+tests/test_permissions.py::test_anonymous_is_refused[PUT-/api/student/tests/{test_id}/problems/{problem_id}/draft] PASSED [ 73%]
 tests/test_permissions.py::test_anonymous_is_refused[POST-/api/student/tests/{test_id}/problems/{problem_id}/run] PASSED [ 73%]
-tests/test_permissions.py::test_anonymous_is_refused[POST-/api/student/tests/{test_id}/problems/{problem_id}/submit] PASSED [ 73%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/submissions] PASSED [ 73%]
+tests/test_permissions.py::test_anonymous_is_refused[POST-/api/student/tests/{test_id}/problems/{problem_id}/submit] PASSED [ 74%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/submissions] PASSED [ 74%]
 tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/submissions/{submission_id}] PASSED [ 74%]
-tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/tests/{test_id}/results] PASSED [ 74%]
+tests/test_permissions.py::test_anonymous_is_refused[GET-/api/student/tests/{test_id}/results] PASSED [ 75%]
 tests/test_permissions.py::test_wrong_role_is_refused[student] PASSED    [ 75%]
 tests/test_permissions.py::test_wrong_role_is_refused[teacher] PASSED    [ 75%]
-tests/test_permissions.py::test_wrong_role_is_refused[admin] PASSED      [ 75%]
+tests/test_permissions.py::test_wrong_role_is_refused[admin] PASSED      [ 76%]
 tests/test_permissions.py::test_unlisted_path_is_denied_by_default PASSED [ 76%]
 tests/test_permissions.py::test_unknown_api_address_is_404_not_a_page PASSED [ 76%]
-tests/test_scoring.py::test_partial_uses_weights_of_hidden_cases PASSED  [ 76%]
+tests/test_scoring.py::test_partial_uses_weights_of_hidden_cases PASSED  [ 77%]
 tests/test_scoring.py::test_partial_can_include_public_cases PASSED      [ 77%]
 tests/test_scoring.py::test_all_or_nothing PASSED                        [ 77%]
-tests/test_scoring.py::test_no_countable_cases_gives_zero PASSED         [ 77%]
+tests/test_scoring.py::test_no_countable_cases_gives_zero PASSED         [ 78%]
 tests/test_scoring.py::test_final_score_combines_both_judges[1.0-20-100-10] PASSED [ 78%]
 tests/test_scoring.py::test_final_score_combines_both_judges[1.0-20-50-9] PASSED [ 78%]
-tests/test_scoring.py::test_final_score_combines_both_judges[0.5-20-100-6] PASSED [ 78%]
+tests/test_scoring.py::test_final_score_combines_both_judges[0.5-20-100-6] PASSED [ 79%]
 tests/test_scoring.py::test_final_score_combines_both_judges[0.0-20-0-0] PASSED [ 79%]
 tests/test_scoring.py::test_final_score_combines_both_judges[1.0-0-0-10] PASSED [ 79%]
-tests/test_scoring.py::test_final_score_combines_both_judges[0.5-20-None-5] PASSED [ 79%]
+tests/test_scoring.py::test_final_score_combines_both_judges[0.5-20-None-5] PASSED [ 80%]
 tests/test_scoring.py::test_final_score_combines_both_judges[0.2-100-70-7] PASSED [ 80%]
 tests/test_scoring.py::test_best_and_last_attempt PASSED                 [ 80%]
-tests/test_scoring.py::test_penalty_counts_wrong_attempts_before_the_submission PASSED [ 80%]
+tests/test_scoring.py::test_penalty_counts_wrong_attempts_before_the_submission PASSED [ 81%]
 tests/test_scoring.py::test_nothing_submitted PASSED                     [ 81%]
 tests/test_seed.py::test_seed_creates_everything_and_twice_changes_nothing PASSED [ 81%]
-tests/test_seed.py::test_seed_refuses_public_passwords_in_production PASSED [ 81%]
+tests/test_seed.py::test_seed_refuses_public_passwords_in_production PASSED [ 82%]
 tests/test_student.py::test_join_with_code_and_password PASSED           [ 82%]
 tests/test_student.py::test_access_codes_cannot_be_guessed_quickly PASSED [ 82%]
-tests/test_student.py::test_problems_stay_hidden_until_the_timer_starts PASSED [ 82%]
+tests/test_student.py::test_problems_stay_hidden_until_the_timer_starts PASSED [ 83%]
 tests/test_student.py::test_cannot_start_outside_the_window[1-2] PASSED  [ 83%]
 tests/test_student.py::test_cannot_start_outside_the_window[-2--1] PASSED [ 83%]
-tests/test_student.py::test_run_uses_public_cases_and_custom_input PASSED [ 83%]
+tests/test_student.py::test_run_uses_public_cases_and_custom_input PASSED [ 84%]
 tests/test_student.py::test_submit_counts_all_cases_and_sends_an_email PASSED [ 84%]
 tests/test_student.py::test_submission_limit_and_run_limit PASSED        [ 84%]
-tests/test_student.py::test_autosave_is_restored_per_language PASSED     [ 84%]
+tests/test_student.py::test_autosave_is_restored_per_language PASSED     [ 85%]
 tests/test_student.py::test_time_up_blocks_work_and_submits_the_newest_draft PASSED [ 85%]
 tests/test_student.py::test_untouched_or_already_submitted_work_is_not_submitted_again PASSED [ 85%]
-tests/test_student.py::test_language_rules PASSED                        [ 85%]
+tests/test_student.py::test_language_rules PASSED                        [ 86%]
 tests/test_student.py::test_results_only_after_release PASSED            [ 86%]
 tests/test_student.py::test_other_students_work_is_out_of_reach PASSED   [ 86%]
-tests/test_teacher.py::test_publishing_needs_a_passing_reference_solution PASSED [ 86%]
+tests/test_teacher.py::test_publishing_needs_a_passing_reference_solution PASSED [ 87%]
 tests/test_teacher.py::test_publishing_needs_enough_test_cases PASSED    [ 87%]
 tests/test_teacher.py::test_change_during_the_check_is_not_marked_as_passed PASSED [ 87%]
-tests/test_teacher.py::test_reference_that_does_not_compile PASSED       [ 87%]
+tests/test_teacher.py::test_reference_that_does_not_compile PASSED       [ 88%]
 tests/test_teacher.py::test_cases_from_csv_and_zip PASSED                [ 88%]
 tests/test_teacher.py::test_broken_case_files_are_refused[x.json-not json] PASSED [ 88%]
-tests/test_teacher.py::test_broken_case_files_are_refused[x.json-[]] PASSED [ 88%]
+tests/test_teacher.py::test_broken_case_files_are_refused[x.json-[]] PASSED [ 89%]
 tests/test_teacher.py::test_broken_case_files_are_refused[x.json-[{"input": 5}]] PASSED [ 89%]
 tests/test_teacher.py::test_broken_case_files_are_refused[x.zip-not a zip] PASSED [ 89%]
-tests/test_teacher.py::test_broken_case_files_are_refused[x.exe-x] PASSED [ 89%]
+tests/test_teacher.py::test_broken_case_files_are_refused[x.exe-x] PASSED [ 90%]
 tests/test_teacher.py::test_broken_case_files_are_refused[x.csv-a,b\n1,2\n] PASSED [ 90%]
 tests/test_teacher.py::test_limits_of_the_platform_apply PASSED          [ 90%]
-tests/test_teacher.py::test_create_test_and_assign_students PASSED       [ 90%]
+tests/test_teacher.py::test_create_test_and_assign_students PASSED       [ 91%]
 tests/test_teacher.py::test_test_rules PASSED                            [ 91%]
 tests/test_teacher.py::test_rejudge_after_fixing_a_case PASSED           [ 91%]
-tests/test_teacher.py::test_override_survives_rejudge_and_can_be_removed PASSED [ 91%]
+tests/test_teacher.py::test_override_survives_rejudge_and_can_be_removed PASSED [ 92%]
 tests/test_teacher.py::test_release_only_after_closing_and_judging PASSED [ 92%]
 tests/test_teacher.py::test_results_and_csv PASSED                       [ 92%]
-tests/test_teacher.py::test_judge_sees_drafts_and_hidden_details PASSED  [ 92%]
+tests/test_teacher.py::test_judge_sees_drafts_and_hidden_details PASSED  [ 93%]
 tests/test_teacher.py::test_other_judge_gets_nothing_and_admin_only_reads PASSED [ 93%]
 tests/test_teacher.py::test_problem_in_use_is_archived_not_deleted PASSED [ 93%]
-tests/test_timing.py::test_status_changes_exactly_at_the_edges PASSED    [ 93%]
+tests/test_timing.py::test_status_changes_exactly_at_the_edges PASSED    [ 94%]
 tests/test_timing.py::test_late_starter_ends_when_the_test_closes PASSED [ 94%]
 tests/test_timing.py::test_attempt_is_running_only_between_start_and_end PASSED [ 94%]
-tests/test_verdicts.py::test_mapping[change0-python-None] PASSED         [ 94%]
+tests/test_verdicts.py::test_mapping[change0-python-None] PASSED         [ 95%]
 tests/test_verdicts.py::test_mapping[change1-python-Runtime Error] PASSED [ 95%]
 tests/test_verdicts.py::test_mapping[change2-cpp-Runtime Error] PASSED   [ 95%]
-tests/test_verdicts.py::test_mapping[change3-python-Time Limit Exceeded] PASSED [ 95%]
+tests/test_verdicts.py::test_mapping[change3-python-Time Limit Exceeded] PASSED [ 96%]
 tests/test_verdicts.py::test_mapping[change4-python-Time Limit Exceeded] PASSED [ 96%]
 tests/test_verdicts.py::test_mapping[change5-python-Time Limit Exceeded] PASSED [ 96%]
-tests/test_verdicts.py::test_mapping[change6-java-Time Limit Exceeded] PASSED [ 96%]
+tests/test_verdicts.py::test_mapping[change6-java-Time Limit Exceeded] PASSED [ 97%]
 tests/test_verdicts.py::test_mapping[change7-cpp-Time Limit Exceeded] PASSED [ 97%]
 tests/test_verdicts.py::test_mapping[change8-cpp-Memory Limit Exceeded] PASSED [ 97%]
-tests/test_verdicts.py::test_mapping[change9-cpp-Runtime Error] PASSED   [ 97%]
+tests/test_verdicts.py::test_mapping[change9-cpp-Runtime Error] PASSED   [ 98%]
 tests/test_verdicts.py::test_mapping[change10-python-Memory Limit Exceeded] PASSED [ 98%]
 tests/test_verdicts.py::test_mapping[change11-cpp-Memory Limit Exceeded] PASSED [ 98%]
-tests/test_verdicts.py::test_mapping[change12-java-Memory Limit Exceeded] PASSED [ 98%]
+tests/test_verdicts.py::test_mapping[change12-java-Memory Limit Exceeded] PASSED [ 99%]
 tests/test_verdicts.py::test_mapping[change13-python-None] PASSED        [ 99%]
 tests/test_verdicts.py::test_mapping[change14-python-Output Limit Exceeded] PASSED [ 99%]
 tests/test_verdicts.py::test_overall_is_the_first_failure PASSED         [100%]
@@ -438,4 +312,4 @@ tests/test_verdicts.py::test_overall_is_the_first_failure PASSED         [100%]
     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 296 passed, 1 warning in 538.94s (0:08:58) ==================
+================== 300 passed, 1 warning in 467.75s (0:07:47) ==================

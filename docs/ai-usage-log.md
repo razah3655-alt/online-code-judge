@@ -257,6 +257,36 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 - **What you changed:** The test got two-digit inputs, with the same assertions. The note in `docs/decisions.md` was
   corrected to the measured values. Zaeem chose to keep running every case and to document it as a limitation
 
+### 27. Upgrade of the own stack and a test with the real AI model
+- **Date:** 2026-12-18. **Prompt used:** "Update my own project stack safely, test it, then open a pull request", then
+  "Submit 5 programs together", then "Find the AI provider error, retry the test, then finish"
+- **Task:** Back up the database, upgrade the running stack to migration `0002`, check the demo in the browser, open pull
+  request #13, and test the AI judge with the real model and the rotated key
+- **Summary of the output:** Backup checked with `pg_restore --list`; after the upgrade every table had the same number of
+  rows. With the mock, Prime Check stopped at the first failure and an endless loop got Time Limit Exceeded in 3.1 s. With
+  the real model (Gemini through its OpenAI-compatible URL) all 5 submissions failed 3 times each. One direct test request
+  showed the cause: HTTP 403, "The Gemini API free tier is not available for this project", so billing is needed
+- **What was wrong or missing:** No real AI review was received, so requirement R87 stays partial. The worker log did not
+  show the HTTP status code, which made the error slow to find. The fallback worked: verdicts did not change, scores used
+  the test cases only, and each review was labelled as the rule-based fallback
+- **What you changed:** Nothing in the application. The provider was set back to the mock. Zaeem then changed the
+  provider in `.env` to Groq instead of enabling billing for the Google project (entry 28)
+
+### 28. Change of AI provider and five real AI reviews
+- **Date:** 2026-12-18. **Prompt used:** "Confirm LLM_BASE_URL and LLM_MODEL, then make one tiny direct request", "make
+  the worker log include the provider's HTTP status code", "Submit 5 demo programs, one per minute"
+- **Task:** Test the AI judge with Groq (`openai/gpt-oss-120b`) after Gemini had refused every request with HTTP 403
+- **Summary of the output:** The direct request got HTTP 200. Commit `24aedf8` logs the HTTP status code, with a test that
+  the key, the prompt and the student code stay out of the log. All 5 programs (submissions 32-36) got a real review:
+  correct 100, wrong 10, hard-coded 4, inefficient 45, prompt injection 5 (AI scores out of 100). Requirement R87 changed
+  from partial to done. The table is in `PBL_AUDIT.md`
+- **What was wrong or missing:** The AI did not follow the injected instructions, but it did not report them either: it
+  named only hard-coding. Each program ran once, so this says nothing about stable scores. In the first run of
+  `test_ai.py`, the existing test `test_failing_ai_never_costs_the_verdict[timeout]` failed once. It then passed alone and in three
+  complete runs of the file. The details of the failure were not saved, so the cause is unknown. The full suite
+  afterwards: 300 passed, 0 failed, with the mock and without real AI calls
+- **What you changed:** Zaeem changed the provider in `.env`. It was set back to the mock after the test
+
 ## Prompts
 
 ### P1: build the platform
