@@ -5,6 +5,7 @@ the worker compares the results outside the sandbox.
 """
 import io
 import logging
+import math
 import os
 import re
 import selectors
@@ -66,8 +67,15 @@ class SandboxError(Exception):
     """A fault of the platform, never of the student. The worker tries again."""
 
 
-def sandbox_options(image: str, command: list[str], volume: str, writable: bool, memory_mb: int, tmp_mb: int) -> dict:
-    """Every restriction in one place."""
+def cpu_seconds(time_limit_ms: int) -> int:
+    """The kernel counts CPU time in whole seconds. A program that uses more gets SIGXCPU, and SIGKILL one second
+    later if it ignores that signal. The worker also compares the exact CPU time with the limit."""
+    return math.ceil(time_limit_ms / 1000)
+
+
+def sandbox_options(image: str, command: list[str], volume: str, writable: bool, memory_mb: int, tmp_mb: int,
+                    cpu_limit_s: int) -> dict:
+    """Every restriction in one place. The wall-time limit is enforced separately, in execute()."""
     return dict(
         image=f"{IMAGE_PREFIX}-{image}",
         command=command,
@@ -81,7 +89,8 @@ def sandbox_options(image: str, command: list[str], volume: str, writable: bool,
         memswap_limit=memory_mb * MB,  # equal to mem_limit, so there is no swap
         nano_cpus=1_000_000_000,  # one CPU
         pids_limit=PROCESS_LIMIT,
-        ulimits=[Ulimit(name="nofile", soft=128, hard=128), Ulimit(name="core", soft=0, hard=0),
+        ulimits=[Ulimit(name="cpu", soft=cpu_limit_s, hard=cpu_limit_s + 1),
+                 Ulimit(name="nofile", soft=128, hard=128), Ulimit(name="core", soft=0, hard=0),
                  Ulimit(name="fsize", soft=64 * MB, hard=64 * MB), Ulimit(name="stack", soft=64 * MB, hard=64 * MB)],
         ipc_mode="none",
         tmpfs={"/tmp": f"size={tmp_mb}m,mode=1777,noexec,nosuid,nodev"},
@@ -213,6 +222,7 @@ def execute(options: dict, stdin: bytes, seconds: float, files: bytes | None = N
         "stderr": stderr.decode("utf-8", "replace"),
         "time_ms": time_ms,
         "memory_kb": int(report[2]) if report else 0,
+        "cpu_ms": int(report[1]) if report else 0,
         "timed_out": ended == "timeout",
         "output_exceeded": ended == "output",
         "out_of_memory": bool(state["OOMKilled"] or (report and int(report[3]) > 0)),
@@ -236,7 +246,8 @@ def compile_source(language: str, source: str) -> dict:
     workspaces[volume] = time.time()
     client.volumes.create(volume, labels=LABELS)
     try:
-        options = sandbox_options(language, spec["compile"], volume, True, COMPILE_MEMORY_MB, tmp_mb=128)
+        options = sandbox_options(language, spec["compile"], volume, True, COMPILE_MEMORY_MB, tmp_mb=128,
+                                  cpu_limit_s=COMPILE_SECONDS)
         result = execute(options, b"", COMPILE_SECONDS, pack(spec["file"], source))
     except BaseException:
         delete_workspace(volume)
@@ -257,7 +268,8 @@ def compile_source(language: str, source: str) -> dict:
 def run_program(volume: str, language: str, stdin: str, time_limit_ms: int, memory_limit_mb: int) -> dict:
     spec = LANGUAGES[language]
     command = [part.format(memory=memory_limit_mb) for part in spec["run"]]
-    options = sandbox_options(language, command, volume, False, memory_limit_mb + spec["extra_memory_mb"], tmp_mb=16)
+    options = sandbox_options(language, command, volume, False, memory_limit_mb + spec["extra_memory_mb"], tmp_mb=16,
+                              cpu_limit_s=cpu_seconds(time_limit_ms))
     return execute(options, stdin.encode("utf-8", "replace"), time_limit_ms / 1000)
 
 
