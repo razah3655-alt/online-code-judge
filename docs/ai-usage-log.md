@@ -226,6 +226,37 @@ session transcripts and the Git history. Nothing is invented: where a field has 
 - **What you changed:** Corrected the check and ran it again. The app was not changed. The unstable AI score is now in the
   report
 
+### 25. Audit against the PBL document
+- **Date:** 2026-12-18. **Prompt used:** "You are auditing my Online Code Judge Platform against its PBL assignment document.
+  Act like a strict examiner. Do NOT change any code in this step"
+- **Task:** Check every requirement of the PBL document and the assignment against the code, in a fresh clone with its own
+  compose project and no API key
+- **Summary of the output:** `PBL_AUDIT.md` with 206 requirements (169 done, 8 partial, 23 missing, 5 not verified, 1
+  ambiguous), a fix list and 7 bugs outside the PBL. The checks run were: the test suite (279 passed), the seed twice,
+  21 verdict programs in three languages (all matched), access control, a sandbox probe, and a worker restart
+- **What was wrong or missing:** Two mistakes by Claude Code. It wrote the first characters of the API key into the audit
+  file, and one tool output showed the key while it read the uncommitted changes. The audit found the key in the working
+  copy of `.env.example`; it was never in a commit
+- **What you changed:** The key characters were removed from the audit file. Zaeem was told to rotate the key
+
+### 26. Fixes 1 to 4 of the audit
+- **Date:** 2026-12-18. **Prompt used:** "Approved: do items 1-4 of the fix list, one at a time, with a separate commit for
+  each code change", and the follow-up decisions (option D for slow Time Limit Exceeded, prompt v4, this log entry,
+  the test output, viva notes)
+- **Task:** Empty the key in `.env.example`; show and log whether a real model or the mock wrote each AI review; add a
+  CPU-time limit to the sandbox; decide what to do about slow Time Limit Exceeded verdicts
+- **Summary of the output:** Commit `853b858` (the source of each AI review, migration `0002`, labels on both pages, the
+  mock as a labelled fallback that does not count), commit `8f82dde` (CPU-time limit with tests for a busy loop and a
+  sleeping program in each language), and the "stop at first failure" setting on the demo problem Prime Check. No real
+  AI call was made. TLE time to verdict was measured before and after the CPU limit: 26.8 / 26.8 / 47.4 s and
+  24.4 / 24.4 / 48.2 s for Python, C++ and Java
+- **What was wrong or missing:** A new test failed because its data was wrong: the mock only treats an input of more
+  than one character as hard-coded. Claude Code first wrote in `docs/decisions.md` that the wall-time limit usually
+  stops busy loops before the CPU limit; its own measurement showed this is only true for Java. Stopping a submission at
+  the first TLE was not done, because the PBL document lets the judge choose to run every case
+- **What you changed:** The test got two-digit inputs, with the same assertions. The note in `docs/decisions.md` was
+  corrected to the measured values. Zaeem chose to keep running every case and to document it as a limitation
+
 ## Prompts
 
 ### P1: build the platform
